@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>详细方案 · cmx-megasheet</title>
+  <meta name="description" content="cmx-megasheet 详细方案说明：五层架构、六条不变式、公式引擎、IO 格式、M0–M26 路线图。" />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f7cff'/><text x='16' y='23' font-size='17' fill='white' text-anchor='middle' font-family='monospace' font-weight='bold'>M</text></svg>" />
+</head>
+<body>
+  <div class="bg-fx"><div class="bg-grid"></div><div class="orb orb-1"></div><div class="orb orb-3"></div></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">M</span><span>cmx<span class="grad-text">megasheet</span></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a class="nav-link" href="./index.html" data-i18n="nav.home">首页</a>
+        <a class="nav-link active" href="./design.html" data-i18n="nav.design">详细方案</a>
+        <a class="nav-link" href="./usage.html" data-i18n="nav.usage">使用说明</a>
+        <a class="nav-link" href="./demos.html" data-i18n="nav.demos">演示案例</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn lang-btn" onclick="cmxToggleLang()"><span data-lang-label>EN</span></button>
+        <button class="icon-btn" onclick="cmxToggleTheme()"><span data-theme-icon>🌙</span></button>
+        <button class="icon-btn nav-toggle" onclick="cmxToggleMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html" data-i18n="nav.home">首页</a> / <span data-i18n="nav.design">详细方案</span></div>
+      <h1 class="page-title"><span data-lang-zh>详细方案说明</span><span data-lang-en class="i18n-inline">Design & Scheme</span></h1>
+      <p class="page-lead"><span data-lang-zh>从坐标系与稀疏矩阵起步，不引一个第三方库、不抄一行别人的实现，一个里程碑一个里程碑地砌——五层架构、六条硬约束，撑起一整套电子表格。</span><span data-lang-en class="i18n-inline">Starting from a coordinate system and a sparse matrix, without a single third-party library or a borrowed line — milestone by milestone. Five layers, six hard invariants, one complete spreadsheet.</span></p>
+    </div>
+  </section>
+  <!-- 五层架构 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span data-lang-zh>架构</span><span data-lang-en class="i18n-inline">ARCHITECTURE</span></span>
+        <h2 class="section-title"><span data-lang-zh>五层，从数据模型到自定义元素</span><span data-lang-en class="i18n-inline">Five layers, from data model to custom element</span></h2>
+      </div>
+      <div class="grid feat-grid">
+        <div class="card feat reveal"><div class="feat-ico">🧮</div><h3 class="feat-title">core</h3><p class="feat-desc"><span data-lang-zh>数据模型（零 DOM，可 Node 单测）：Workbook / Worksheet / Cell / Range / Style / SparseMatrix / SelectionModel / EditCommands（快照命令撤销）/ Clipboard / FillEngine / find / sort / validation。</span><span data-lang-en class="i18n-inline">Data model (DOM-free, unit-testable in Node): Workbook / Worksheet / Cell / Range / Style / SparseMatrix / SelectionModel / EditCommands (snapshot-command undo) / Clipboard / FillEngine / find / sort / validation.</span></p></div>
+        <div class="card feat reveal"><div class="feat-ico">🔣</div><h3 class="feat-title">formula</h3><p class="feat-desc"><span data-lang-zh>公式引擎（纯逻辑）：Tokenizer → Parser(Pratt) → Evaluator → DependencyGraph（三色环）→ FormulaEngine；272 内置函数分数学/财务/统计/数据库/文本/引用族；QM/QC/JE/FS/REF 报表取数。</span><span data-lang-en class="i18n-inline">Formula engine (pure logic): Tokenizer → Pratt Parser → Evaluator → DependencyGraph (3-color cycle) → FormulaEngine; 272 built-ins across math/finance/stats/database/text/ref; QM/QC/JE/FS/REF report fetches.</span></p></div>
+        <div class="card feat reveal"><div class="feat-ico">🖼️</div><h3 class="feat-title">render</h3><p class="feat-desc"><span data-lang-zh>画布渲染 + 交互（面向最小 RenderContext2D，可 mock 测）：SheetGeometry（getCellRect/hitTest）· PaneLayout（冻结/尾冻结/拆分 3-band）· Viewport · SheetRenderer · CellEditor · condFormat · numFmt · drawChart/drawSparkline。</span><span data-lang-en class="i18n-inline">Canvas render + interaction (against a minimal RenderContext2D, mockable): SheetGeometry (getCellRect/hitTest) · PaneLayout (freeze/trailing/split 3-band) · Viewport · SheetRenderer · CellEditor · condFormat · numFmt · drawChart/drawSparkline.</span></p></div>
+        <div class="card feat reveal"><div class="feat-ico">💾</div><h3 class="feat-title">io</h3><p class="feat-desc"><span data-lang-zh>导入导出（零依赖）：snapshot（中性 JSON）· xlsx · csv · ssjson · zip/deflate/inflate · exportHtml/exportPdf/paginate。</span><span data-lang-en class="i18n-inline">Import/export (zero-dep): snapshot (neutral JSON) · xlsx · csv · ssjson · zip/deflate/inflate · exportHtml/exportPdf/paginate.</span></p></div>
+        <div class="card feat reveal"><div class="feat-ico">🧩</div><h3 class="feat-title">element</h3><p class="feat-desc"><span data-lang-zh><code>&lt;cmx-megasheet&gt;</code> 自定义元素 + ReportModel 输入契约。组件边界 = 公式栏 + 画布 + 页签栏 + 主题（工具栏留宿主）。约 150 个公共方法。</span><span data-lang-en class="i18n-inline">The <code>&lt;cmx-megasheet&gt;</code> custom element + ReportModel input contract. Component boundary = formula bar + canvas + tab bar + theme (toolbar left to the host). ~150 public methods.</span></p></div>
+        <div class="card feat reveal"><div class="feat-ico">📤</div><h3 class="feat-title">index.ts</h3><p class="feat-desc"><span data-lang-zh>统一出口：既可作 <code>&lt;cmx-megasheet&gt;</code> 元素用，也可作库 <code>import { Workbook, FormulaEngine }</code> 用。</span><span data-lang-en class="i18n-inline">A single entry: use as the <code>&lt;cmx-megasheet&gt;</code> element, or as a library via <code>import { Workbook, FormulaEngine }</code>.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六条不变式 -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span data-lang-zh>硬约束</span><span data-lang-en class="i18n-inline">INVARIANTS</span></span>
+        <h2 class="section-title"><span data-lang-zh>六条不变式，贯穿全程</span><span data-lang-en class="i18n-inline">Six invariants, held throughout</span></h2>
+      </div>
+      <div class="cap-list">
+        <div class="cap-row reveal"><div class="cap-key">① <span data-lang-zh>消费方零改</span><span data-lang-en class="i18n-inline">Consumers change nothing</span></div><div class="cap-val"><span data-lang-zh>公共门面稳如契约，宿主 <code>designer.js</code>/<code>report-applier.js</code> 一个字节没动就换了内核。</span><span data-lang-en class="i18n-inline">The public facade is a contract; hosts swapped kernels without a byte changed.</span></div></div>
+        <div class="cap-row reveal"><div class="cap-key">② <span data-lang-zh>src 浏览器纯净</span><span data-lang-en class="i18n-inline">Browser-pure src</span></div><div class="cap-val"><span data-lang-zh>核心无 node 类型，可在真浏览器与 Node 双跑。</span><span data-lang-en class="i18n-inline">No node types in the core — runs in both a real browser and Node.</span></div></div>
+        <div class="cap-row reveal"><div class="cap-key">③ <span data-lang-zh>零运行时依赖</span><span data-lang-en class="i18n-inline">Zero runtime deps</span></div><div class="cap-val"><span data-lang-zh><code>dependencies: {}</code>——ZIP/DEFLATE/XLSX/PDF/图表/公式全自研。</span><span data-lang-en class="i18n-inline"><code>dependencies: {}</code> — ZIP/DEFLATE/XLSX/PDF/charts/formula all in-house.</span></div></div>
+        <div class="cap-row reveal"><div class="cap-key">④ <span data-lang-zh>画=点共享纯几何</span><span data-lang-en class="i18n-inline">Draw = hit, shared geometry</span></div><div class="cap-val"><span data-lang-zh><code>getCellRect</code> 与 <code>hitTest</code> 严格互逆，跨冻结/拆分/滚动/缩放恒成立。</span><span data-lang-en class="i18n-inline"><code>getCellRect</code> and <code>hitTest</code> are strict inverses across freeze/split/scroll/zoom.</span></div></div>
+        <div class="cap-row reveal"><div class="cap-key">⑤ <span data-lang-zh>可撤销 = 命令模式</span><span data-lang-en class="i18n-inline">Undoable = command pattern</span></div><div class="cap-val"><span data-lang-zh>所有可撤销操作走快照命令，undo/redo 对称还原。</span><span data-lang-en class="i18n-inline">Every undoable op is a snapshot command; undo/redo restore symmetrically.</span></div></div>
+        <div class="cap-row reveal"><div class="cap-key">⑥ <span data-lang-zh>既有测试零回归</span><span data-lang-en class="i18n-inline">No test regressions</span></div><div class="cap-val"><span data-lang-zh>945 单测常绿，每个里程碑另有 headless Chrome 真机自检。</span><span data-lang-en class="i18n-inline">945 unit tests always green; each milestone also self-checks in headless Chrome.</span></div></div>
+      </div>
+    </div>
+  </section>
+  <!-- 公式引擎 + IO -->
+  <section class="section">
+    <div class="container">
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr));">
+        <div class="card card-pad reveal">
+          <h3 class="feat-title" style="font-size:19px">🔣 <span data-lang-zh>公式引擎</span><span data-lang-en class="i18n-inline">Formula engine</span></h3>
+          <p class="feat-desc" style="margin-bottom:14px"><span data-lang-zh>A1 语法：相对/绝对 <code>$</code>、跨表 <code>Sheet1!A1</code>、整列 <code>A:A</code>、整行 <code>1:1</code>、数组字面量 <code>{1,2;3,4}</code>、命名区域。依赖图拓扑重算 + 三色标记环检测（<code>#CIRC!</code>）+ 增量重算。</span><span data-lang-en class="i18n-inline">A1 syntax: relative/absolute <code>$</code>, cross-sheet <code>Sheet1!A1</code>, whole column <code>A:A</code>, whole row <code>1:1</code>, array literals <code>{1,2;3,4}</code>, named ranges. Topological recalc + 3-color cycle detection (<code>#CIRC!</code>) + incremental recalc.</span></p>
+          <div class="cap-list">
+            <div class="cap-row" style="grid-template-columns:130px 1fr"><div class="cap-key" data-lang-zh>数学/三角</div><div class="cap-key i18n-inline" data-lang-en>Math/Trig</div><div class="cap-val"><code>SIN COS LN LOG PI FACT COMBIN CEILING.MATH BASE ROMAN</code></div></div>
+            <div class="cap-row" style="grid-template-columns:130px 1fr"><div class="cap-key" data-lang-zh>财务</div><div class="cap-key i18n-inline" data-lang-en>Finance</div><div class="cap-val"><code>PMT FV PV NPV IRR XIRR MIRR SLN SYD DDB EFFECT</code></div></div>
+            <div class="cap-row" style="grid-template-columns:130px 1fr"><div class="cap-key" data-lang-zh>查找引用</div><div class="cap-key i18n-inline" data-lang-en>Lookup</div><div class="cap-val"><code>VLOOKUP HLOOKUP INDEX MATCH XLOOKUP ADDRESS INDIRECT</code></div></div>
+            <div class="cap-row" style="grid-template-columns:130px 1fr"><div class="cap-key" data-lang-zh>数据库 D</div><div class="cap-key i18n-inline" data-lang-en>Database</div><div class="cap-val"><code>DSUM DGET DCOUNT DAVERAGE</code></div></div>
+          </div>
+        </div>
+        <div class="card card-pad reveal">
+          <h3 class="feat-title" style="font-size:19px">💾 <span data-lang-zh>IO · 数据格式</span><span data-lang-en class="i18n-inline">IO · data formats</span></h3>
+          <table class="ms-table" style="margin-top:6px">
+            <thead><tr><th data-lang-zh>格式</th><th class="i18n-inline" data-lang-en>Format</th><th data-lang-zh>说明</th><th class="i18n-inline" data-lang-en>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="mid">JSON</td><td><span data-lang-zh><code>format:"cmx-megasheet"</code>，稀疏、不含视图态，单一事实源</span><span data-lang-en class="i18n-inline"><code>format:"cmx-megasheet"</code>, sparse, view-free, single source of truth</span></td></tr>
+              <tr><td class="mid">XLSX</td><td><span data-lang-zh>零依赖 ZIP+DEFLATE；值/公式/样式/合并/尺寸/多表/冻结/筛选/验证全保真（openpyxl 互通）</span><span data-lang-en class="i18n-inline">Zero-dep ZIP+DEFLATE; values/formulas/styles/merges/sizes/sheets/freeze/filter/validation fully preserved (openpyxl-interop)</span></td></tr>
+              <tr><td class="mid">CSV</td><td><span data-lang-zh>RFC-4180 引号转义，分隔符可选（<code>, ; \t</code>），可选 BOM</span><span data-lang-en class="i18n-inline">RFC-4180 quote escaping, selectable delimiter (<code>, ; \t</code>), optional BOM</span></td></tr>
+              <tr><td class="mid">SSJSON</td><td><span data-lang-zh>读历史工作簿，平滑迁移入中性快照</span><span data-lang-en class="i18n-inline">Reads legacy workbooks, migrates smoothly into the neutral snapshot</span></td></tr>
+              <tr><td class="mid">HTML/PDF</td><td><span data-lang-zh>HTML 带条件格式底色；零依赖手写 PDF（真浏览器可解析）</span><span data-lang-en class="i18n-inline">HTML with conditional-format shading; zero-dep handwritten PDF (real browsers parse it)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- M0–M26 路线图 -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span data-lang-zh>路线图</span><span data-lang-en class="i18n-inline">ROADMAP</span></span>
+        <h2 class="section-title"><span data-lang-zh>M0 → M26 全景</span><span data-lang-en class="i18n-inline">M0 → M26 in full</span></h2>
+        <p class="section-desc"><span data-lang-zh>每个里程碑都有一个真机可运行的演示页。</span><span data-lang-en class="i18n-inline">Every milestone has a real, runnable demo page.</span></p>
+      </div>
+      <div class="reveal" style="overflow-x:auto">
+      <table class="ms-table">
+        <thead><tr><th>M</th><th data-lang-zh>能力</th><th class="i18n-inline" data-lang-en>Capability</th><th data-lang-zh>要点</th><th class="i18n-inline" data-lang-en>Highlights</th><th></th></tr></thead>
+        <tbody id="ms-body"></tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="foot.rights">© 2026 CMX Platform · Apache-2.0</span>
+      <a href="./demos.html" data-i18n="cta.demos">查看全部演示</a>
+    </div>
+  </footer>
+
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/site.js"></script>
+  <script src="./assets/js/milestones.js"></script>
+  <script>
+    (function () {
+      var body = document.getElementById("ms-body");
+      var lang = document.documentElement.getAttribute("data-lang") || "zh";
+      function render() {
+        lang = document.documentElement.getAttribute("data-lang") || "zh";
+        body.innerHTML = "";
+        (window.CMX_MILESTONES || []).forEach(function (m) {
+          var tr = document.createElement("tr");
+          tr.innerHTML = '<td class="mid">' + m.id + '</td>' +
+            '<td class="cap">' + m.cap[lang] + '</td>' +
+            '<td>' + m.hi[lang] + '</td>' +
+            '<td style="white-space:nowrap"><a href="./demos/demo_' + m.file + '.html" style="color:var(--brand-1);font-family:var(--mono);font-size:12px">▶ demo</a></td>';
+          body.appendChild(tr);
+        });
+      }
+      render();
+      // 语言切换后重渲染表体
+      ["click"].forEach(function (ev) {
+        document.querySelectorAll(".lang-btn").forEach(function (b) { b.addEventListener(ev, function () { setTimeout(render, 0); }); });
+      });
+    })();
+  </script>
+</body>
+</html>

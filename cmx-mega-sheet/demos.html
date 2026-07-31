@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>演示案例 · cmx-megasheet</title>
+  <meta name="description" content="cmx-megasheet 全部可运行演示：26 个里程碑，每页真元素铺真数据 + 真浏览器内自检。" />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f7cff'/><text x='16' y='23' font-size='17' fill='white' text-anchor='middle' font-family='monospace' font-weight='bold'>M</text></svg>" />
+</head>
+<body>
+  <div class="bg-fx"><div class="bg-grid"></div><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">M</span><span>cmx<span class="grad-text">megasheet</span></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a class="nav-link" href="./index.html" data-i18n="nav.home">首页</a>
+        <a class="nav-link" href="./design.html" data-i18n="nav.design">详细方案</a>
+        <a class="nav-link" href="./usage.html" data-i18n="nav.usage">使用说明</a>
+        <a class="nav-link active" href="./demos.html" data-i18n="nav.demos">演示案例</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn lang-btn" onclick="cmxToggleLang()"><span data-lang-label>EN</span></button>
+        <button class="icon-btn" onclick="cmxToggleTheme()"><span data-theme-icon>🌙</span></button>
+        <button class="icon-btn nav-toggle" onclick="cmxToggleMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html" data-i18n="nav.home">首页</a> / <span data-i18n="nav.demos">演示案例</span></div>
+      <h1 class="page-title"><span data-lang-zh>所有可运行演示</span><span data-lang-en class="i18n-inline">All runnable demos</span></h1>
+      <p class="page-lead"><span data-lang-zh>每张卡片是一个独立演示页：真 <code>&lt;cmx-megasheet&gt;</code> 元素铺真数据，侧栏「自检」在<strong>真浏览器</strong>内跑与 <code>verify-mN</code> 同源的断言——绿灯亮起，代表这个里程碑此刻正真真切切活在页面上。</span><span data-lang-en class="i18n-inline">Each card opens a standalone demo: a real <code>&lt;cmx-megasheet&gt;</code> element with real data, whose side-panel self-check runs the same assertions as <code>verify-mN</code> — <strong>in a real browser</strong>. Green means the milestone is genuinely alive on the page.</span></p>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-primary" id="runAll" data-i18n="run.all">▶ 预热全部自检</button>
+        <span class="feat-desc" data-i18n="run.hint">点任意卡片进入演示页 · 侧栏自检在真浏览器内跑</span>
+      </div>
+    </div>
+  </section>
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head reveal" style="text-align:left;margin-bottom:16px">
+        <span class="eyebrow"><span data-lang-zh>地基 · M0–M6</span><span data-lang-en class="i18n-inline">FOUNDATION · M0–M6</span></span>
+        <h2 class="section-title" style="font-size:24px"><span data-lang-zh>数据模型 → 换内核</span><span data-lang-en class="i18n-inline">Data model → kernel swap</span></h2>
+      </div>
+      <div class="grid feat-grid" id="grid-base"></div>
+
+      <div class="section-head reveal" style="text-align:left;margin:36px 0 16px">
+        <span class="eyebrow"><span data-lang-zh>补全 · M7–M16</span><span data-lang-en class="i18n-inline">COMPLETION · M7–M16</span></span>
+        <h2 class="section-title" style="font-size:24px"><span data-lang-zh>通用电子表格补全</span><span data-lang-en class="i18n-inline">Rounding out a general spreadsheet</span></h2>
+      </div>
+      <div class="grid feat-grid" id="grid-v2"></div>
+
+      <div class="section-head reveal" style="text-align:left;margin:36px 0 16px">
+        <span class="eyebrow"><span data-lang-zh>增强 · M17–M99</span><span data-lang-en class="i18n-inline">ENHANCEMENT · M17–M99</span></span>
+        <h2 class="section-title" style="font-size:24px"><span data-lang-zh>对标通用电子表格找差距补全</span><span data-lang-en class="i18n-inline">Closing the gap to a full spreadsheet</span></h2>
+      </div>
+      <div class="grid feat-grid" id="grid-v3"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="foot.rights">© 2026 CMX Platform · Apache-2.0</span>
+      <span data-i18n="foot.built">clean-room · 零运行时依赖 · 纯 Web Components</span>
+    </div>
+  </footer>
+
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/milestones.js"></script>
+  <script src="./assets/js/site.js"></script>
+  <script>
+    (function () {
+      var GROUPS = { base: "grid-base", v2: "grid-v2", v3: "grid-v3" };
+      function render() {
+        var lang = document.documentElement.getAttribute("data-lang") || "zh";
+        Object.values(GROUPS).forEach(function (id) { document.getElementById(id).innerHTML = ""; });
+        (window.CMX_MILESTONES || []).forEach(function (m) {
+          var host = document.getElementById(GROUPS[m.grp]);
+          if (!host) return;
+          var a = document.createElement("a");
+          a.className = "card demo-card reveal in";
+          a.href = "./demos/demo_" + m.file + ".html";
+          a.innerHTML =
+            '<span class="arrow">↗</span>' +
+            '<span class="mid">' + m.id + '</span>' +
+            '<h3>' + m.cap[lang] + '</h3>' +
+            '<p>' + m.hi[lang] + '</p>' +
+            '<div class="chk"><span class="dot" id="dot-' + m.file + '"></span>' +
+            '<span id="st-' + m.file + '">' + (lang === "zh" ? "未运行 · 点击进入" : "not run · click to open") + '</span></div>';
+          host.appendChild(a);
+        });
+      }
+      render();
+      document.querySelectorAll(".lang-btn").forEach(function (b) {
+        b.addEventListener("click", function () { setTimeout(render, 0); });
+      });
+
+      // 预热全部自检：隐藏 iframe 逐页跑 demo，把结果点亮到卡片圆点（纯前端，无需 playwright）
+      document.getElementById("runAll").addEventListener("click", async function () {
+        var list = (window.CMX_MILESTONES || []).map(function (m) { return m.file; });
+        var lang = document.documentElement.getAttribute("data-lang") || "zh";
+        for (var i = 0; i < list.length; i++) {
+          var id = list[i];
+          var st = document.getElementById("st-" + id), dot = document.getElementById("dot-" + id);
+          if (st) st.textContent = lang === "zh" ? "运行中…" : "running…";
+          await new Promise(function (resolve) {
+            var f = document.createElement("iframe");
+            f.style.cssText = "position:fixed;left:-9999px;width:1280px;height:760px;border:0";
+            f.src = "./demos/demo_" + id + ".html";
+            var done = false;
+            function finish(ok, txt) { if (done) return; done = true; if (dot) dot.className = "dot " + (ok ? "ok" : "no"); if (st) st.textContent = txt; f.remove(); resolve(); }
+            f.onload = function () {
+              var tries = 0;
+              var poll = setInterval(function () {
+                tries++;
+                var r = f.contentWindow && f.contentWindow.__DEMO_RESULT__;
+                if (r) { clearInterval(poll); finish(r.allOk, r.passed + "/" + r.total + (r.allOk ? (lang === "zh" ? " 全通过" : " all pass") : (lang === "zh" ? " 有失败" : " failed"))); }
+                else if (tries > 70) { clearInterval(poll); finish(false, lang === "zh" ? "超时" : "timeout"); }
+              }, 150);
+            };
+            document.body.appendChild(f);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

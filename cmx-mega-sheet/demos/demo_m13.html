@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cmx-megasheet · 里程碑演示</title>
+<link rel="stylesheet" href="./demo_shared.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f7cff'/><text x='16' y='23' font-size='17' fill='white' text-anchor='middle' font-family='monospace' font-weight='bold'>M</text></svg>">
+</head>
+<body>
+<header>
+  <span class="mstone" id="m-id">M?</span>
+  <h1 id="m-title">…</h1>
+  <span class="sub" id="m-sub"></span>
+  <span class="tags" id="m-tags"></span>
+  <a class="home" href="./demo_index.html">← 全部演示</a>
+</header>
+
+<div class="toolbar" id="m-toolbar">
+  <div class="group">
+    <button id="t-theme" class="tog">🌗 深色</button>
+    <button id="t-rerun" class="primary">↻ 重跑自检</button>
+  </div>
+  <div class="group" id="m-actions"></div>
+</div>
+
+<div class="main">
+  <cmx-megasheet id="ms"></cmx-megasheet>
+  <div class="side">
+    <div class="box">
+      <h2>本里程碑能力</h2>
+      <ul class="feat" id="m-features"></ul>
+    </div>
+    <div class="box">
+      <h2>自检（真浏览器内跑）</h2>
+      <div class="summary">
+        <span class="pill run" id="m-pill">运行中…</span>
+        <span class="note" id="m-note"></span>
+      </div>
+      <div id="checks"></div>
+    </div>
+    <div class="box grow">
+      <h2>组件事件流 · CustomEvent</h2>
+      <div class="logbox" id="m-log"></div>
+    </div>
+  </div>
+</div>
+
+<script src="./megasheet.global.js"></script>
+<script src="./demo_shared.js"></script>
+<script src="./demo_actions.js"></script>
+<script src="./specs/spec-m13.js"></script>
+<script>
+(function () {
+  // 主题切换
+  let dark = false
+  document.getElementById('t-theme').addEventListener('click', e => {
+    dark = !dark
+    document.getElementById('ms').setTheme(dark ? 'dark' : 'light')
+    e.target.classList.toggle('on', dark)
+    e.target.textContent = dark ? '🌗 浅色' : '🌗 深色'
+  })
+  // 重跑自检
+  document.getElementById('t-rerun').addEventListener('click', () => runDemo(window.__SPEC__))
+  // 启动
+  runDemo(window.__SPEC__)
+})()
+</script>
+</body>
+</html>

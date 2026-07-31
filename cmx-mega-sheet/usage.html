@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>使用说明 · cmx-megasheet</title>
+  <meta name="description" content="cmx-megasheet 详细使用说明：安装、组件 API、公式语法、IO 读写、事件，附可现场编辑的 playground。" />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f7cff'/><text x='16' y='23' font-size='17' fill='white' text-anchor='middle' font-family='monospace' font-weight='bold'>M</text></svg>" />
+  <script src="./demos/megasheet.global.js"></script>
+</head>
+<body>
+  <div class="bg-fx"><div class="bg-grid"></div><div class="orb orb-1"></div><div class="orb orb-3"></div></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">M</span><span>cmx<span class="grad-text">megasheet</span></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a class="nav-link" href="./index.html" data-i18n="nav.home">首页</a>
+        <a class="nav-link" href="./design.html" data-i18n="nav.design">详细方案</a>
+        <a class="nav-link active" href="./usage.html" data-i18n="nav.usage">使用说明</a>
+        <a class="nav-link" href="./demos.html" data-i18n="nav.demos">演示案例</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn lang-btn" onclick="cmxToggleLang()"><span data-lang-label>EN</span></button>
+        <button class="icon-btn" onclick="cmxToggleTheme()"><span data-theme-icon>🌙</span></button>
+        <button class="icon-btn nav-toggle" onclick="cmxToggleMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html" data-i18n="nav.home">首页</a> / <span data-i18n="nav.usage">使用说明</span></div>
+      <h1 class="page-title"><span data-lang-zh>详细使用说明</span><span data-lang-en class="i18n-inline">Usage Guide</span></h1>
+      <p class="page-lead"><span data-lang-zh>安装、作为组件或库使用、公式语法、组件门面 API、IO 读写、事件——最后附一个可现场编辑并立刻运行的 playground。</span><span data-lang-en class="i18n-inline">Install, use as a component or a library, formula syntax, the facade API, IO, events — and a live playground you can edit and run on the spot.</span></p>
+    </div>
+  </section>
+  <!-- 安装 / 两种用法 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span data-lang-zh>上手</span><span data-lang-en class="i18n-inline">GET STARTED</span></span>
+        <h2 class="section-title"><span data-lang-zh>两种用法：元素 或 库</span><span data-lang-en class="i18n-inline">Two ways: element or library</span></h2>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(360px,1fr))">
+        <div class="card card-pad reveal">
+          <h3 class="feat-title" style="font-size:18px">🧩 <span data-lang-zh>作为 Web Component</span><span data-lang-en class="i18n-inline">As a Web Component</span></h3>
+          <pre><code><span class="cm">&lt;!-- 注册 &lt;cmx-megasheet&gt; --&gt;</span>
+<span class="kw">&lt;script</span> <span class="ty">type</span>=<span class="st">"module"</span><span class="kw">&gt;</span>
+  <span class="kw">import</span> <span class="st">'./dist/index.js'</span>
+  <span class="kw">const</span> el = <span class="ty">document</span>.<span class="fn">getElementById</span>(<span class="st">'sheet'</span>)
+  el.<span class="fn">setTheme</span>(<span class="st">'light'</span>)
+  el.<span class="fn">loadWorkbook</span>(<span class="kw">(wb)</span> =&gt; {
+    wb.<span class="fn">clearSheets</span>()
+    <span class="kw">const</span> s = <span class="kw">new</span> <span class="ty">CmxMegaSheet</span>.<span class="ty">Worksheet</span>(<span class="st">'Sheet1'</span>, {
+      rowCount: <span class="nu">100</span>, colCount: <span class="nu">26</span>, styleSheet: wb.styleSheet })
+    s.<span class="fn">getCell</span>(<span class="nu">0</span>,<span class="nu">0</span>).<span class="fn">value</span>(<span class="st">'销售'</span>)
+    s.<span class="fn">getCell</span>(<span class="nu">1</span>,<span class="nu">0</span>).<span class="fn">value</span>(<span class="nu">100</span>)
+    s.<span class="fn">getCell</span>(<span class="nu">2</span>,<span class="nu">0</span>).<span class="fn">formula</span>(<span class="st">'=A2*1.1'</span>)
+    wb.<span class="fn">appendSheet</span>(s)
+  })
+<span class="kw">&lt;/script&gt;</span></code></pre>
+        </div>
+        <div class="card card-pad reveal">
+          <h3 class="feat-title" style="font-size:18px">📚 <span data-lang-zh>作为库（无 DOM）</span><span data-lang-en class="i18n-inline">As a library (DOM-free)</span></h3>
+          <pre><code><span class="kw">import</span> {
+    <span class="ty">Workbook</span>, <span class="ty">Worksheet</span>,
+    <span class="ty">FormulaEngine</span>, <span class="fn">workbookToJSON</span>
+  } <span class="kw">from</span> <span class="st">'@cmx/megasheet'</span>
+
+  <span class="kw">const</span> wb = <span class="kw">new</span> <span class="ty">Workbook</span>({ sheetCount: <span class="nu">0</span> })
+  <span class="kw">const</span> ws = <span class="kw">new</span> <span class="ty">Worksheet</span>(<span class="st">'Sheet1'</span>, {
+    rowCount: <span class="nu">20</span>, colCount: <span class="nu">10</span>, styleSheet: wb.styleSheet })
+  wb.<span class="fn">appendSheet</span>(ws)
+  ws.<span class="fn">setValue</span>(<span class="nu">0</span>,<span class="nu">0</span>, <span class="nu">42</span>)
+  ws.<span class="fn">setFormula</span>(<span class="nu">1</span>,<span class="nu">0</span>, <span class="st">'SUM(A1:A1)*2'</span>)
+  <span class="kw">new</span> <span class="ty">FormulaEngine</span>(wb).<span class="fn">recalcAll</span>()  <span class="cm">// A2 → 84</span>
+  <span class="kw">const</span> json = <span class="fn">workbookToJSON</span>(wb) <span class="cm">// 中性快照</span></code></pre>
+        </div>
+      </div>
+      <div class="card card-pad reveal" style="margin-top:18px">
+        <h3 class="feat-title" style="font-size:16px">⚙️ <span data-lang-zh>构建与验证（仅开发期，运行时零依赖）</span><span data-lang-en class="i18n-inline">Build & verify (dev-only; zero runtime deps)</span></h3>
+        <pre><code><span class="kw">npm</span> install      <span class="cm"># 装 devDeps（typescript / vitest）</span>
+<span class="kw">npm</span> run build    <span class="cm"># tsc → dist（含 .d.ts）</span>
+<span class="kw">npm</span> test         <span class="cm"># vitest（945 单测）</span>
+<span class="kw">node</span> demo/check-demo.mjs  <span class="cm"># headless Chrome 逐页自检 + 零 console error</span></code></pre>
+      </div>
+    </div>
+  </section>
+  <!-- 组件门面 API -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span data-lang-zh>组件门面</span><span data-lang-en class="i18n-inline">FACADE API</span></span>
+        <h2 class="section-title"><span data-lang-zh>&lt;cmx-megasheet&gt; 公共方法</span><span data-lang-en class="i18n-inline">&lt;cmx-megasheet&gt; public methods</span></h2>
+        <p class="section-desc"><span data-lang-zh>约 150 个方法，按域分组（工具栏留宿主，组件边界 = 公式栏 + 画布 + 页签栏 + 主题）。</span><span data-lang-en class="i18n-inline">~150 methods grouped by domain (toolbar left to host; boundary = formula bar + canvas + tabs + theme).</span></p>
+      </div>
+      <div class="cap-list">
+        <div class="cap-row reveal"><div class="cap-key"><span data-lang-zh>数据 / 装载</span><span data-lang-en class="i18n-inline">Data / load</span></div><div class="cap-val"><code>loadWorkbook</code> · <code>setReportModel</code> · <code>setCellValues</code> · <code>getWorkbook</code>(<span data-lang-zh>逃生舱</span><span data-lang-en class="i18n-inline">escape hatch</span>) · <code>recalc</code></div></div>
+        <div class="cap-row reveal"><div class="cap-key"><span data-lang-zh>样式</span><span data-lang-en class="i18n-inline">Style</span></div><div class="cap-val"><code>applySelectionStyle</code> · <code>applySelectionBorder</code> · <code>applySelectionFill</code>(<span data-lang-zh>图案/渐变</span><span data-lang-en class="i18n-inline">pattern/gradient</span>) · <code>setCellsLocked</code></div></div>
+        <div class="cap-row reveal"><div class="cap-key"><span data-lang-zh>编辑</span><span data-lang-en class="i18n-inline">Edit</span></div><div class="cap-val"><code>undo</code>/<code>redo</code>/<code>undoSteps</code> · <code>merge/unmergeSelection</code> · <code>insert/deleteRows/Columns</code> · <code>copyFormat</code>/<code>pasteFormat</code></div></div>
+        <div class="cap-row reveal"><div class="cap-key"><span data-lang-zh>剪贴板</span><span data-lang-en class="i18n-inline">Clipboard</span></div><div class="cap-val"><code>copySelection</code> · <code>pasteSpecial</code>(<span data-lang-zh>值/公式/格式/转置/运算/跳空</span><span data-lang-en class="i18n-inline">values/formulas/formats/transpose/op/skip-blanks</span>)</div></div>
+        <div class="cap-row reveal"><div class="cap-key"><span data-lang-zh>数据工具</span><span data-lang-en class="i18n-inline">Data tools</span></div><div class="cap-val"><code>sortRange</code> · <code>setAutoFilter</code> · <code>find</code>/<code>replaceAll</code> · <code>textToColumns</code> · <code>removeDuplicates</code> · <code>consolidate</code></div></div>
+        <div class="cap-row reveal"><div class="cap-key"><span data-lang-zh>窗格</span><span data-lang-en class="i18n-inline">Panes</span></div><div class="cap-val"><code>freezePanes</code> · <code>freezeTrailing</code>(<span data-lang-zh>尾冻结</span><span data-lang-en class="i18n-inline">trailing</span>) · <code>splitPanes</code> · <code>showCell</code> · <code>setZoom</code></div></div>
+        <div class="cap-row reveal"><div class="cap-key"><span data-lang-zh>类型/验证</span><span data-lang-en class="i18n-inline">Types/validation</span></div><div class="cap-val"><code>setDataValidation</code> · <code>setCheckbox</code> · <code>setHyperlink</code> · <code>addConditionalRule</code> · <code>setRichText</code></div></div>
+        <div class="cap-row reveal"><div class="cap-key"><span data-lang-zh>浮动对象</span><span data-lang-en class="i18n-inline">Floating</span></div><div class="cap-val"><code>insertChart</code>(<span data-lang-zh>11 类</span><span data-lang-en class="i18n-inline">11 types</span>) · <code>insertImage</code> · <code>insertShape</code> · <code>addComment</code> · <code>setSparkline</code></div></div>
+        <div class="cap-row reveal"><div class="cap-key"><span data-lang-zh>IO</span><span data-lang-en class="i18n-inline">IO</span></div><div class="cap-val"><code>exportXlsx</code>/<code>importXlsx</code> · <code>exportCsv</code>/<code>importCsv</code> · <code>exportHtml</code> · <code>exportPdf</code> · <code>getWorkbookJson</code>/<code>setWorkbookJson</code></div></div>
+        <div class="cap-row reveal"><div class="cap-key"><span data-lang-zh>主题/视图</span><span data-lang-en class="i18n-inline">Theme/view</span></div><div class="cap-val"><code>setTheme</code>(light/dark/auto) · <code>setEditable</code> · <code>showFormulaBar</code>/<code>showHeaders</code>/<code>showGridlines</code>/<code>showTabs</code></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 公式 + 事件 -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
+        <div class="card card-pad reveal">
+          <h3 class="feat-title" style="font-size:18px">🔣 <span data-lang-zh>公式语法</span><span data-lang-en class="i18n-inline">Formula syntax</span></h3>
+          <p class="feat-desc" style="margin-bottom:12px"><span data-lang-zh>直接求值不落格：<code>el.evaluateFormula("SUM(A1:A5)")</code>。</span><span data-lang-en class="i18n-inline">Evaluate without writing a cell: <code>el.evaluateFormula("SUM(A1:A5)")</code>.</span></p>
+          <pre><code><span class="cm"># 相对 / 绝对</span>
+=A1 + $B$2
+<span class="cm"># 跨表 · 整列 · 整行</span>
+=Sheet1!A1     =SUM(A:A)    =SUM(1:1)
+<span class="cm"># 数组字面量 · 命名区域</span>
+=SUM({1,2;3,4})           <span class="cm"># → 10</span>
+=SUM(SALES)               <span class="cm"># defineName('SALES','A1:A5')</span>
+<span class="cm"># 查找 · 多条件聚合</span>
+=VLOOKUP(40, A1:B5, 2, FALSE)
+=SUMIFS(A1:A5, B1:B5, "x")</code></pre>
+        </div>
+        <div class="card card-pad reveal">
+          <h3 class="feat-title" style="font-size:18px">⚡ <span data-lang-zh>事件（CustomEvent）</span><span data-lang-en class="i18n-inline">Events (CustomEvent)</span></h3>
+          <pre><code>el.<span class="fn">addEventListener</span>(<span class="st">'cmx-cell-selected'</span>, e =&gt; {
+  <span class="ty">console</span>.<span class="fn">log</span>(e.detail.addr)  <span class="cm">// 'B2'</span>
+})</code></pre>
+          <div class="cap-list" style="margin-top:12px">
+            <div class="cap-row" style="grid-template-columns:1fr;padding:12px 16px"><div class="cap-val"><code>cmx-cell-selected</code> · <code>cmx-cell-edited</code> · <code>cmx-sheet-changed</code> · <code>cmx-col-resized</code> · <code>cmx-row-resized</code> · <code>cmx-edit-rejected</code></div></div>
+          </div>
+          <p class="feat-desc" style="margin-top:12px"><span data-lang-zh>报表取数 <code>QM/QC/JE/FS/REF</code> 的真值由后端算好经 <code>setReportValueMap</code> 下发，引擎只做聚合层重算。</span><span data-lang-en class="i18n-inline">Report fetches <code>QM/QC/JE/FS/REF</code> get their truth from the backend via <code>setReportValueMap</code>; the engine only re-aggregates.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Playground -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span data-lang-zh>试一试</span><span data-lang-en class="i18n-inline">PLAYGROUND</span></span>
+        <h2 class="section-title"><span data-lang-zh>现场编辑，立刻运行</span><span data-lang-en class="i18n-inline">Edit and run, live</span></h2>
+        <p class="section-desc"><span data-lang-zh>改左边代码点「运行」，右边真 <code>&lt;cmx-megasheet&gt;</code> 立即重铺。<code>M</code> = <code>CmxMegaSheet</code>，<code>el</code> = 表格元素。</span><span data-lang-en class="i18n-inline">Edit the code and hit Run; the real <code>&lt;cmx-megasheet&gt;</code> on the right re-renders. <code>M</code> = <code>CmxMegaSheet</code>, <code>el</code> = the element.</span></p>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px" id="pg-grid">
+        <div class="card reveal" style="padding:0;overflow:hidden">
+          <div class="embed-bar"><span class="embed-dot r"></span><span class="embed-dot y"></span><span class="embed-dot g"></span><span style="margin-left:6px">playground.js</span><button class="icon-btn" id="pg-run" style="margin-left:auto;height:30px;padding:0 12px">▶ <span data-lang-zh>运行</span><span data-lang-en class="i18n-inline">Run</span></button></div>
+          <textarea id="pg-code" spellcheck="false" style="width:100%;height:420px;border:0;outline:0;resize:vertical;background:var(--code-bg);color:var(--code-ink);font-family:var(--mono);font-size:13px;line-height:1.6;padding:16px 18px"></textarea>
+        </div>
+        <div class="live-embed reveal">
+          <div class="embed-bar"><span class="embed-dot r"></span><span class="embed-dot y"></span><span class="embed-dot g"></span><span style="margin-left:6px" id="pg-status">&lt;cmx-megasheet&gt;</span></div>
+          <cmx-megasheet id="pg-sheet"></cmx-megasheet>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="foot.rights">© 2026 CMX Platform · Apache-2.0</span>
+      <a href="./demos.html" data-i18n="cta.demos">查看全部演示</a>
+    </div>
+  </footer>
+
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/site.js"></script>
+  <script>
+    (function () {
+      var M = window.CmxMegaSheet;
+      var el = document.getElementById("pg-sheet");
+      var ta = document.getElementById("pg-code");
+      var status = document.getElementById("pg-status");
+      var SAMPLE = [
+        "// M = CmxMegaSheet, el = <cmx-megasheet>",
+        "el.loadWorkbook(function (wb) {",
+        "  wb.clearSheets()",
+        "  var s = new M.Worksheet('演示', { rowCount: 30, colCount: 6, styleSheet: wb.styleSheet })",
+        "  s.setColumnWidth(0, 110)",
+        "  s.getCell(0,0).value('月份').style({ bold:true, bg:'#7c5cff', color:'#fff' })",
+        "  s.getCell(0,1).value('销量').style({ bold:true, bg:'#7c5cff', color:'#fff' })",
+        "  var data = [120, 150, 135, 180, 210]",
+        "  for (var i=0;i<data.length;i++){",
+        "    s.getCell(i+1,0).value('M'+(i+1))",
+        "    s.getCell(i+1,1).value(data[i])",
+        "  }",
+        "  s.getCell(6,0).value('合计').style({ bold:true })",
+        "  s.getCell(6,1).formula('=SUM(B2:B6)').style({ bold:true })",
+        "  s.getCell(7,0).value('平均')",
+        "  s.getCell(7,1).formula('=AVERAGE(B2:B6)')",
+        "  wb.appendSheet(s)",
+        "})",
+        "el.recalc()",
+      ].join("\n");
+      ta.value = SAMPLE;
+
+      function run() {
+        if (!M || !el) { status.textContent = "engine not loaded"; return; }
+        try {
+          el.setTheme(document.documentElement.getAttribute("data-theme") || "light");
+          new Function("M", "el", ta.value)(M, el);
+          status.textContent = "✓ ok · " + new Date().toLocaleTimeString();
+        } catch (e) {
+          status.textContent = "✗ " + e.message;
+        }
+      }
+      document.getElementById("pg-run").addEventListener("click", run);
+      if (M) run();
+
+      // 窄屏：playground 单列
+      function reflow() { document.getElementById("pg-grid").style.gridTemplateColumns = window.innerWidth < 860 ? "1fr" : "1fr 1fr"; }
+      reflow(); window.addEventListener("resize", reflow);
+    })();
+  </script>
+</body>
+</html>
