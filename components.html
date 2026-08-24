@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Components · Warp Drive Home</title>
+  <meta name="description" content="35 framework-free Web Components in cmx-data-comp — grids, forms, dict-select, formula editor, master-slave coordinator, KPI cards, dialogs, and more." />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <link rel="icon" type="image/png" href="./assets/icons/cmx-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/cmx-logo.png" />
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/site.js"></script>
+</head>
+<body>
+<div class="bg-fx">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ── Nav ── -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="./index.html">
+      <img class="brand-logo" src="./assets/icons/cmx-logo.png" alt="CMX" />
+      <span>Warp<span class="grad-text">Drive</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link"        href="./index.html"       data-i18n="nav.home">Home</a>
+      <a class="nav-link"        href="./platform.html"    data-i18n="nav.platform">Platform</a>
+      <a class="nav-link"        href="./services.html"    data-i18n="nav.services">Services</a>
+      <a class="nav-link active" href="./components.html"  data-i18n="nav.components">Components</a>
+      <a class="nav-link"        href="./spreadsheet.html" data-i18n="nav.spreadsheet">Spreadsheet</a>
+      <a class="nav-link"        href="./cmx-mega-sheet/index.html" data-i18n="nav.megasheet">Megasheet Docs</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn lang-btn" onclick="wdToggleLang()"><span data-lang-label>中</span></button>
+      <button class="icon-btn" onclick="wdToggleTheme()"><span data-theme-icon>🌙</span></button>
+      <button class="icon-btn nav-toggle" onclick="wdToggleMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Page hero ── -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="./index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.components">Components</span></div>
+    <span class="eyebrow" data-i18n="comp.ey">WEB COMPONENTS</span>
+    <h1 class="page-title">
+      <span data-lang-en>35 <span class="grad-text">framework-free</span> components</span>
+      <span data-lang-zh class="i18n-inline">35 个<span class="grad-text">框架无关</span>组件</span>
+    </h1>
+    <p class="page-lead">
+      <span data-lang-en>No React. No Vue. No Angular. Pure custom elements that embed in any host — the portal, the designer, or a plain HTML page. Built for metadata-driven document and dictionary workspaces.</span>
+      <span data-lang-zh class="i18n-inline">不依赖 React、Vue 或 Angular。纯自定义元素，可嵌入任意宿主——门户、设计器或普通 HTML 页面。专为元数据驱动的单据与字典工作台而生。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ── Creed ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="grid feat-grid">
+      <div class="card feat reveal">
+        <div class="feat-ico">⚡</div>
+        <h3 class="feat-title"><span data-lang-en>Zero framework coupling</span><span data-lang-zh class="i18n-inline">零框架耦合</span></h3>
+        <p class="feat-desc">
+          <span data-lang-en>Every element registers with <code>customElements.define()</code> and works with a <code>&lt;script&gt;</code> tag. No build step required to consume them.</span>
+          <span data-lang-zh class="i18n-inline">每个元素均通过 <code>customElements.define()</code> 注册，一个 <code>&lt;script&gt;</code> 标签即可使用，无需构建步骤。</span>
+        </p>
+      </div>
+      <div class="card feat reveal">
+        <div class="feat-ico">🔗</div>
+        <h3 class="feat-title"><span data-lang-en>Master-slave coordination</span><span data-lang-zh class="i18n-inline">主从协调</span></h3>
+        <p class="feat-desc">
+          <span data-lang-en><code>CmxMasterSlave</code> orchestrates any combination of grids, forms, trees, and tabs over a shared <code>CmxDataSet</code> — selection, load, save, changeset all handled centrally.</span>
+          <span data-lang-zh class="i18n-inline"><code>CmxMasterSlave</code> 协调任意组合的表格、表单、树和标签页——基于共享 <code>CmxDataSet</code>，选中、装载、回存、变更集集中处理。</span>
+        </p>
+      </div>
+      <div class="card feat reveal">
+        <div class="feat-ico">🧱</div>
+        <h3 class="feat-title"><span data-lang-en>Column model single source</span><span data-lang-zh class="i18n-inline">列模型单一事实源</span></h3>
+        <p class="feat-desc">
+          <span data-lang-en><code>CmxColumnModel</code> drives grid columns, form fields, and filter bars from one definition. Change the model; every consumer follows.</span>
+          <span data-lang-zh class="i18n-inline"><code>CmxColumnModel</code> 用同一份定义驱动表格列、表单字段和过滤栏。修改模型，所有消费者自动跟随。</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Component families ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>COMPONENT FAMILIES</span><span data-lang-zh class="i18n-inline">组件族群</span></span>
+      <h2 class="section-title"><span data-lang-en>Grouped by responsibility</span><span data-lang-zh class="i18n-inline">按职责分组</span></h2>
+    </div>
+
+    <div class="grid comp-grid">
+
+      <!-- Grids & Tables -->
+      <div class="card comp-family reveal">
+        <h3>
+          <div class="feat-ico">📋</div>
+          <span data-lang-en>Grids &amp; Tables</span><span data-lang-zh class="i18n-inline">表格与网格</span>
+        </h3>
+        <div class="el-list">
+          <span class="el"><b>cmx-revo-grid</b></span>
+          <span class="el"><b>cmx-tabulator</b></span>
+          <span class="el"><b>cmx-ignite-grid</b></span>
+          <span class="el"><b>cmx-spreadsheet</b></span>
+          <span class="el"><b>cmx-spreadjs-sheet</b></span>
+          <span class="el"><b>cmx-megasheet</b></span>
+          <span class="el"><b>cmx-pager</b></span>
+        </div>
+        <p class="feat-desc" style="margin-top:14px">
+          <span data-lang-en>High-performance virtual grids (RevoGrid, Tabulator, Ignite), spreadsheet engines for report design, and a built-in pager — all bound via <code>CmxDataSet</code>.</span>
+          <span data-lang-zh class="i18n-inline">高性能虚拟表格（RevoGrid、Tabulator、Ignite）、报表设计电子表格引擎，以及内置分页器——均通过 <code>CmxDataSet</code> 绑定。</span>
+        </p>
+      </div>
+
+      <!-- Forms & Inputs -->
+      <div class="card comp-family reveal">
+        <h3>
+          <div class="feat-ico">📝</div>
+          <span data-lang-en>Forms &amp; Inputs</span><span data-lang-zh class="i18n-inline">表单与输入</span>
+        </h3>
+        <div class="el-list">
+          <span class="el"><b>cmx-form</b></span>
+          <span class="el"><b>cmx-ui</b></span>
+          <span class="el"><b>cmx-text-input</b></span>
+          <span class="el"><b>cmx-number-input</b></span>
+          <span class="el"><b>cmx-date-input</b></span>
+          <span class="el"><b>cmx-datetime-input</b></span>
+          <span class="el"><b>cmx-combo-box</b></span>
+          <span class="el"><b>cmx-ignite-input</b></span>
+          <span class="el"><b>cmx-ignite-combo</b></span>
+          <span class="el"><b>cmx-filter-bar</b></span>
+        </div>
+        <p class="feat-desc" style="margin-top:14px">
+          <span data-lang-en>A complete form layer — text, number, date, combo, and filter inputs — driven by <code>CmxColumnModel</code> field definitions with inline validation.</span>
+          <span data-lang-zh class="i18n-inline">完整表单层——文本、数字、日期、组合框和过滤输入——由 <code>CmxColumnModel</code> 字段定义驱动，支持行内校验。</span>
+        </p>
+      </div>
+
+      <!-- Dictionary & Document -->
+      <div class="card comp-family reveal">
+        <h3>
+          <div class="feat-ico">📚</div>
+          <span data-lang-en>Dictionary &amp; Document</span><span data-lang-zh class="i18n-inline">字典与单据</span>
+        </h3>
+        <div class="el-list">
+          <span class="el"><b>cmx-dict-select</b></span>
+          <span class="el"><b>cmx-web-treeview</b></span>
+          <span class="el"><b>cmx-desc-list</b></span>
+          <span class="el"><b>cmx-desc-item</b></span>
+          <span class="el"><b>cmx-embed-page</b></span>
+          <span class="el"><b>cmx-ignite-list</b></span>
+        </div>
+        <p class="feat-desc" style="margin-top:14px">
+          <span data-lang-en>Dictionary selector with tree-search, hierarchical tree view, description list for doc detail panels, embedded page frame, and Ignite list integration.</span>
+          <span data-lang-zh class="i18n-inline">带树形检索的字典选择器、层级树视图、单据详情面板描述列表、嵌入式页面框架及 Ignite 列表集成。</span>
+        </p>
+      </div>
+
+      <!-- Formula & Master-Slave -->
+      <div class="card comp-family reveal">
+        <h3>
+          <div class="feat-ico">🧮</div>
+          <span data-lang-en>Formula &amp; Master-Slave</span><span data-lang-zh class="i18n-inline">公式与主从</span>
+        </h3>
+        <div class="el-list">
+          <span class="el"><b>cmx-fx-editor</b></span>
+          <span class="el"><b>cmx-master-slave-config</b></span>
+          <span class="el"><b>cmx-ignite-gauge</b></span>
+        </div>
+        <p class="feat-desc" style="margin-top:14px">
+          <span data-lang-en><code>cmx-fx-editor</code> — a full formula bar with function wizard, syntax highlighting (CodeMirror), and live validation. <code>cmx-master-slave-config</code> provides visual configuration of master-slave layouts. Ignite gauge for KPI dials.</span>
+          <span data-lang-zh class="i18n-inline"><code>cmx-fx-editor</code>——完整公式栏，含函数向导、语法高亮（CodeMirror）与实时校验。<code>cmx-master-slave-config</code> 提供主从布局可视化配置。Ignite gauge 用于 KPI 仪表盘。</span>
+        </p>
+      </div>
+
+      <!-- Layout & Panels -->
+      <div class="card comp-family reveal">
+        <h3>
+          <div class="feat-ico">🪟</div>
+          <span data-lang-en>Layout &amp; Panels</span><span data-lang-zh class="i18n-inline">布局与面板</span>
+        </h3>
+        <div class="el-list">
+          <span class="el"><b>cmx-split-pane</b></span>
+          <span class="el"><b>cmx-panel</b></span>
+          <span class="el"><b>cmx-view-tabs</b></span>
+          <span class="el"><b>cmx-toolbar</b></span>
+          <span class="el"><b>cmx-floating-dialog</b></span>
+          <span class="el"><b>cmx-empty-state</b></span>
+        </div>
+        <p class="feat-desc" style="margin-top:14px">
+          <span data-lang-en>Resizable split panes, collapsible panels, tab groups, a configurable toolbar, draggable floating dialogs, and a composable empty-state slot — the skeleton of any four-zone workspace.</span>
+          <span data-lang-zh class="i18n-inline">可拖拽分割面板、折叠面板、标签组、可配置工具栏、可拖拽浮动对话框和可组合空状态插槽——任意四区工作台的骨架。</span>
+        </p>
+      </div>
+
+      <!-- Status & KPI -->
+      <div class="card comp-family reveal">
+        <h3>
+          <div class="feat-ico">📊</div>
+          <span data-lang-en>Status &amp; KPI</span><span data-lang-zh class="i18n-inline">状态与 KPI</span>
+        </h3>
+        <div class="el-list">
+          <span class="el"><b>cmx-kpi-card</b></span>
+          <span class="el"><b>cmx-status-tag</b></span>
+        </div>
+        <p class="feat-desc" style="margin-top:14px">
+          <span data-lang-en>Metric cards with trend indicators and configurable number formatting. Semantic status badges for document and workflow states — approved, pending, rejected — with accessible contrast.</span>
+          <span data-lang-zh class="i18n-inline">带趋势指示和可配置数字格式的指标卡片。单据与流程状态的语义状态徽章——已审批、待处理、已拒绝——并符合无障碍对比度要求。</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Library layer ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>LIBRARY LAYER</span><span data-lang-zh class="i18n-inline">库层</span></span>
+      <h2 class="section-title"><span data-lang-en>The engine under the elements</span><span data-lang-zh class="i18n-inline">自定义元素背后的引擎</span></h2>
+      <p class="section-desc">
+        <span data-lang-en>The <code>src/lib/</code> directory holds the pure-JS coordination layer — no DOM, no custom elements, consumable from any context.</span>
+        <span data-lang-zh class="i18n-inline"><code>src/lib/</code> 目录存放纯 JS 协调层——无 DOM、无自定义元素，可在任意上下文中使用。</span>
+      </p>
+    </div>
+    <div class="cap-list">
+      <div class="cap-row reveal">
+        <div class="cap-key"><code>CmxMasterSlave</code></div>
+        <div class="cap-val">
+          <span data-lang-en>Central coordinator for master-detail layouts. Manages selection, loading, saving, and the incremental changeset across any number of bound child components.</span>
+          <span data-lang-zh class="i18n-inline">主从布局的中央协调器。管理任意数量绑定子组件的选中、装载、回存和增量变更集。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><code>CmxDataSet</code></div>
+        <div class="cap-val">
+          <span data-lang-en>Observable row store with change tracking. Grids and forms read rows from it; the master-slave coordinator writes changesets back to the API through it.</span>
+          <span data-lang-zh class="i18n-inline">可观测的行存储，带变更追踪。表格和表单从中读取行数据；主从协调器通过它将变更集写回 API。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><code>CmxColumnModel</code></div>
+        <div class="cap-val">
+          <span data-lang-en>Single column definition consumed by grids, forms, and filter bars. Carries field type, label, width, validation, formatter, and renderer — swap once, every consumer updates.</span>
+          <span data-lang-zh class="i18n-inline">被表格、表单和过滤栏共同消费的单一列定义。携带字段类型、标签、宽度、校验、格式化器和渲染器——修改一次，所有消费者自动更新。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><code>CmxMetaModel</code></div>
+        <div class="cap-val">
+          <span data-lang-en>Runtime metadata resolver. Converts a server-sent definition JSON — DOC, DCT, FLC, RPT — into <code>CmxColumnModel</code> instances and page-model bindings with zero bespoke code per document type.</span>
+          <span data-lang-zh class="i18n-inline">运行时元数据解析器。将服务端发来的定义 JSON（DOC、DCT、FLC、RPT）转换为 <code>CmxColumnModel</code> 实例和页面模型绑定，每种单据类型均无需专属代码。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><code>CmxDictCache</code> / <code>CmxDictDataSource</code></div>
+        <div class="cap-val">
+          <span data-lang-en>Client-side dictionary cache and data source adapter. Supplies option lists to <code>cmx-dict-select</code> and dictionary field types with automatic invalidation.</span>
+          <span data-lang-zh class="i18n-inline">客户端字典缓存与数据源适配器。向 <code>cmx-dict-select</code> 和字典字段类型提供选项列表，并自动失效。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Quick start ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>QUICK START</span><span data-lang-zh class="i18n-inline">快速上手</span></span>
+      <h2 class="section-title"><span data-lang-en>Consume from the monorepo</span><span data-lang-zh class="i18n-inline">在 monorepo 中引用</span></h2>
+    </div>
+    <div class="grid feat-grid reveal">
+      <div class="card">
+        <p class="feat-title" style="margin-bottom:10px">
+          <span data-lang-en>Import a component</span><span data-lang-zh class="i18n-inline">引入组件</span>
+        </p>
+        <pre><code><span class="cm">// registers &lt;cmx-revo-grid&gt;</span>
+<span class="kw">import</span> <span class="st">'cmx-data-comp/components/cmx-revo-grid.js'</span>
+
+<span class="cm">// use the coordination layer</span>
+<span class="kw">import</span> { <span class="ty">CmxMasterSlave</span> } <span class="kw">from</span>
+  <span class="st">'cmx-data-comp/lib/cmx-master-slave.js'</span></code></pre>
+      </div>
+      <div class="card">
+        <p class="feat-title" style="margin-bottom:10px">
+          <span data-lang-en>Run the tests</span><span data-lang-zh class="i18n-inline">运行测试</span>
+        </p>
+        <pre><code>npm test -w cmx-data-comp
+<span class="cm"># ~616 Vitest unit tests</span>
+<span class="cm"># covers: DataSet, ColumnModel,</span>
+<span class="cm">#   MasterSlave, MetaModel, FieldSchema…</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2><span data-lang-en>See the spreadsheet suite</span><span data-lang-zh class="i18n-inline">探索电子表格套件</span></h2>
+      <p>
+        <span data-lang-en>Three engines — TypeScript front-end, Rust headless back-end, and a headless-Excel CLI/HTTP shell.</span>
+        <span data-lang-zh class="i18n-inline">三引擎——TypeScript 前端、Rust 无头后端，以及无头 Excel CLI/HTTP 壳。</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./spreadsheet.html" data-i18n="nav.spreadsheet">Spreadsheet Suite</a>
+        <a class="btn btn-ghost"   href="./platform.html"   data-i18n="nav.platform">Platform Overview</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span data-i18n="foot.rights">© 2026 CMX Platform · Apache-2.0</span>
+    <span data-i18n="foot.built">Metadata-driven · Framework-free Web Components · Zero runtime deps</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform Overview · Warp Drive Home</title>
+  <meta name="description" content="CMX Platform overview — Portal Manager, HTML Designer, cmx-data-comp Web Components, cmx-ui5-runtime, and the metadata-driven architecture." />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <link rel="icon" type="image/png" href="./assets/icons/cmx-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/cmx-logo.png" />
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/site.js"></script>
+</head>
+<body>
+<div class="bg-fx">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ── Nav ── -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="./index.html">
+      <img class="brand-logo" src="./assets/icons/cmx-logo.png" alt="CMX" />
+      <span>Warp<span class="grad-text">Drive</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link"        href="./index.html"       data-i18n="nav.home">Home</a>
+      <a class="nav-link active" href="./platform.html"    data-i18n="nav.platform">Platform</a>
+      <a class="nav-link"        href="./services.html"    data-i18n="nav.services">Services</a>
+      <a class="nav-link"        href="./components.html"  data-i18n="nav.components">Components</a>
+      <a class="nav-link"        href="./spreadsheet.html" data-i18n="nav.spreadsheet">Spreadsheet</a>
+      <a class="nav-link"        href="./cmx-mega-sheet/index.html" data-i18n="nav.megasheet">Megasheet Docs</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn lang-btn" onclick="wdToggleLang()"><span data-lang-label>中</span></button>
+      <button class="icon-btn" onclick="wdToggleTheme()"><span data-theme-icon>🌙</span></button>
+      <button class="icon-btn nav-toggle" onclick="wdToggleMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Page hero ── -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="./index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.platform">Platform</span></div>
+    <span class="eyebrow" data-i18n="plat.ey">OVERVIEW</span>
+    <h1 class="page-title"><span data-lang-en>Metadata-driven <span class="grad-text">platform</span></span><span data-lang-zh class="i18n-inline">元数据驱动的<span class="grad-text">平台</span></span></h1>
+    <p class="page-lead">
+      <span data-lang-en>Swap one definition JSON and a full L1…Ln document stack appears — loading, saving, building tables — with zero bespoke code. The front-end monorepo works in lockstep with the <strong>cmx-container</strong> Rust back-end.</span>
+      <span data-lang-zh class="i18n-inline">换一份定义 JSON，即得完整的 L1…Ln 单据装载/回存/建表能力，零专属代码。前端 monorepo 与 <strong>cmx-container</strong> Rust 后端紧密配合。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ── Core philosophy ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="grid feat-grid">
+      <div class="card feat reveal">
+        <div class="feat-ico">🧠</div>
+        <h3 class="feat-title"><span data-lang-en>Metadata-first</span><span data-lang-zh class="i18n-inline">元数据优先</span></h3>
+        <p class="feat-desc">
+          <span data-lang-en>One definition JSON drives document loading, saving, table creation, form rendering, validation, and column layout. Change the definition; every layer follows.</span>
+          <span data-lang-zh class="i18n-inline">一份定义 JSON 驱动单据装载、回存、建表、表单渲染、校验和列布局。修改定义，每一层自动跟随。</span>
+        </p>
+      </div>
+      <div class="card feat reveal">
+        <div class="feat-ico">🔌</div>
+        <h3 class="feat-title"><span data-lang-en>Framework-free components</span><span data-lang-zh class="i18n-inline">框架无关组件</span></h3>
+        <p class="feat-desc">
+          <span data-lang-en>All 35 data components are pure custom elements — no React, Vue, or Angular required. They embed in any host: the portal, the designer, or your own page.</span>
+          <span data-lang-zh class="i18n-inline">35 个数据组件均为纯自定义元素，不依赖 React / Vue / Angular，可嵌入任意宿主：门户、设计器或你自己的页面。</span>
+        </p>
+      </div>
+      <div class="card feat reveal">
+        <div class="feat-ico">🏗️</div>
+        <h3 class="feat-title"><span data-lang-en>Co-hosted build</span><span data-lang-zh class="i18n-inline">同源托管构建</span></h3>
+        <p class="feat-desc">
+          <span data-lang-en>Portal, designer, and shared runtime all build to a single <code>dist/</code> tree that the Rust web-server serves as one origin — no CORS, no cross-site tokens.</span>
+          <span data-lang-zh class="i18n-inline">门户、设计器与共享运行时均构建到同一 <code>dist/</code> 目录，由 Rust web-server 以单一来源托管——无 CORS，无跨站 token 问题。</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Architecture diagram ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>ARCHITECTURE</span><span data-lang-zh class="i18n-inline">架构</span></span>
+      <h2 class="section-title"><span data-lang-en>Front-end ↔ Back-end</span><span data-lang-zh class="i18n-inline">前端 ↔ 后端</span></h2>
+      <p class="section-desc">
+        <span data-lang-en>The npm workspace monorepo pairs with a fleet of Rust microservices. Both sides speak the same metadata contract.</span>
+        <span data-lang-zh class="i18n-inline">npm workspace monorepo 与一支 Rust 微服务矩阵配对。双方遵循同一份元数据契约。</span>
+      </p>
+    </div>
+
+    <div class="arch reveal">
+      <!-- Front-end -->
+      <div class="arch-col">
+        <h3><span data-lang-en>presentation</span><span data-lang-zh class="i18n-inline">presentation</span></h3>
+        <p class="sub"><span data-lang-en>npm workspace monorepo</span><span data-lang-zh class="i18n-inline">npm workspace monorepo</span></p>
+        <div class="arch-node">
+          <span><strong>CMXPortalManager</strong></span>
+          <span class="rt">/portal/</span>
+        </div>
+        <div class="arch-node">
+          <span><strong>CMXHTMLDesigner</strong></span>
+          <span class="rt">/html/</span>
+        </div>
+        <div class="arch-node">
+          <span><strong>cmx-data-comp</strong> <span style="font-size:12px;color:var(--ink-3)">35 WCs</span></span>
+          <span class="rt">src/</span>
+        </div>
+        <div class="arch-node">
+          <span><strong>cmx-ui5-runtime</strong></span>
+          <span class="rt">/shared/</span>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="arch-link">
+        <span class="pipe">⇄</span>
+        <span style="margin-top:8px;font-size:11px">
+          <span data-lang-en>REST API<br>/api/*<br><br>same-origin<br>dist/ →</span>
+          <span data-lang-zh class="i18n-inline">REST API<br>/api/*<br><br>同源托管<br>dist/ →</span>
+        </span>
+      </div>
+
+      <!-- Back-end -->
+      <div class="arch-col">
+        <h3><span data-lang-en>Rust microservice fleet</span><span data-lang-zh class="i18n-inline">Rust 微服务矩阵</span></h3>
+        <p class="sub"><span data-lang-en>independent workspaces · one shared lib</span><span data-lang-zh class="i18n-inline">独立 workspace · 共享公用库</span></p>
+        <div class="arch-node">
+          <span><strong>cmx-portalservice</strong> <span style="font-size:12px;color:var(--ink-3)">portal</span></span>
+          <span class="rt">:8080</span>
+        </div>
+        <div class="arch-node">
+          <span><strong>cmx-flowengine</strong> <span style="font-size:12px;color:var(--ink-3)">workflow</span></span>
+          <span class="rt">:8091</span>
+        </div>
+        <div class="arch-node">
+          <span><strong>cmx-report</strong> <span style="font-size:12px;color:var(--ink-3)">reports</span></span>
+          <span class="rt">:8092</span>
+        </div>
+        <div class="arch-node">
+          <span><strong>cmx-model · cmx-mdm</strong> <span style="font-size:12px;color:var(--ink-3)">meta · MDM</span></span>
+          <span class="rt">:8093/95</span>
+        </div>
+        <div class="arch-node">
+          <span><strong>cmx-rulesengine</strong> <span style="font-size:12px;color:var(--ink-3)">decisions</span></span>
+          <span class="rt">:8094</span>
+        </div>
+        <div class="arch-node">
+          <span><strong>cmx-container</strong> <span style="font-size:12px;color:var(--ink-3)"><span data-lang-en>shared lib</span><span data-lang-zh class="i18n-inline">公用库</span></span></span>
+          <span class="rt"><span data-lang-en>lib</span><span data-lang-zh class="i18n-inline">库</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Four front-end pillars ── -->
+<section class="section" id="portal">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>FRONT-END MONOREPO</span><span data-lang-zh class="i18n-inline">前端 MONOREPO</span></span>
+      <h2 class="section-title"><span data-lang-en>Four pieces, one origin</span><span data-lang-zh class="i18n-inline">四件一体</span></h2>
+    </div>
+    <div class="cap-list">
+
+      <!-- Portal Manager -->
+      <div class="cap-row reveal" id="portal">
+        <div class="cap-key">
+          🏛️ CMXPortalManager
+          <div style="margin-top:6px"><span class="tag">UI5 WC v2</span> <span class="tag">Vite 8</span> <span class="tag">Lit</span></div>
+        </div>
+        <div class="cap-val">
+          <span data-lang-en>The runtime portal served at <code>/portal/</code>. Handles page routing, navigation, session management, and hosts the metadata-driven workspaces for documents (DOC), data dictionaries (DCT), reports (RPT), and workflows (FLOW). Built with SAP UI5 Web Components v2 and Vite 8 / Rolldown; vendor chunks are split per library (tabulator, revogrid, ignite, lit, shiki…) so the portal shell loads fast while heavy features lazy-load.</span>
+          <span data-lang-zh class="i18n-inline">运行于 <code>/portal/</code> 的门户运行时。处理页面路由、导航、会话管理，承载元数据驱动的单据（DOC）、字典（DCT）、报表（RPT）和流程（FLOW）工作台。基于 SAP UI5 Web Components v2 与 Vite 8 / Rolldown 构建，按库拆分 vendor chunk（tabulator / revogrid / ignite / lit / shiki……），门户壳快速加载，重功能懒加载。</span>
+        </div>
+      </div>
+
+      <!-- HTML Designer -->
+      <div class="cap-row reveal" id="designer">
+        <div class="cap-key">
+          🎨 CMXHTMLDesigner
+          <div style="margin-top:6px"><span class="tag">CodeMirror 6</span> <span class="tag">Vite 8</span> <span class="tag">Zod</span></div>
+        </div>
+        <div class="cap-val">
+          <span data-lang-en>Visual HTML page designer served at <code>/html/</code>. Drag-drop page composition, live preview, full integration with <code>cmx-data-comp</code> components, and a CodeMirror 6 editor for direct code editing. Schemas validated with Zod; test coverage via Vitest (~108 cases).</span>
+          <span data-lang-zh class="i18n-inline">运行于 <code>/html/</code> 的可视化 HTML 页面设计器。拖拽页面组合、实时预览，完整集成 <code>cmx-data-comp</code> 组件，以及用于直接代码编辑的 CodeMirror 6。Schema 由 Zod 校验，测试覆盖使用 Vitest（约 108 用例）。</span>
+        </div>
+      </div>
+
+      <!-- cmx-data-comp -->
+      <div class="cap-row reveal">
+        <div class="cap-key">
+          🧩 cmx-data-comp
+          <div style="margin-top:6px"><span class="tag tag-ok"><span class="pill-dot"></span> 35 elements</span></div>
+        </div>
+        <div class="cap-val">
+          <span data-lang-en>The shared data component library — 35 framework-free custom elements consumed by both Portal Manager and HTML Designer. Includes master-slave coordinator (<code>CmxMasterSlave</code>), column model (<code>CmxColumnModel</code>), data set (<code>CmxDataSet</code>), grids, forms, dict-select, formula editor, KPI cards, and more. Exposed as ESM source; ~616 Vitest unit tests.</span>
+          <span data-lang-zh class="i18n-inline">共享数据组件库——35 个框架无关自定义元素，被门户管理器与设计器共同消费。包含主从协调器（<code>CmxMasterSlave</code>）、列模型（<code>CmxColumnModel</code>）、数据集（<code>CmxDataSet</code>）、表格、表单、字典选择、公式编辑器、KPI 卡片等。以 ESM 源码形式暴露；约 616 个 Vitest 单元测试。</span>
+        </div>
+      </div>
+
+      <!-- cmx-ui5-runtime -->
+      <div class="cap-row reveal" id="runtime">
+        <div class="cap-key">
+          ⚙️ cmx-ui5-runtime
+          <div style="margin-top:6px"><span class="tag">UI5 WC v2</span> <span class="tag">Tabler Icons</span></div>
+        </div>
+        <div class="cap-val">
+          <span data-lang-en>Shared SAP UI5 + Tabler runtime bundle served at <code>/shared/</code>. Built once and consumed by both Portal Manager and HTML Designer — no duplicate loads, no version drift. Provides all UI5 web component registrations, icon packages, localization, and theming.</span>
+          <span data-lang-zh class="i18n-inline">共享 SAP UI5 + Tabler 运行时 bundle，运行于 <code>/shared/</code>。一次构建，被门户管理器与设计器共同消费——无重复加载，无版本漂移。提供全部 UI5 Web Component 注册、图标包、本地化与主题支持。</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Build commands ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>BUILD</span><span data-lang-zh class="i18n-inline">构建</span></span>
+      <h2 class="section-title"><span data-lang-en>One command to ship</span><span data-lang-zh class="i18n-inline">一条命令出产物</span></h2>
+    </div>
+    <div class="grid feat-grid reveal">
+      <div class="card">
+        <p class="feat-title" style="margin-bottom:10px">
+          <span data-lang-en>Full build</span><span data-lang-zh class="i18n-inline">全量构建</span>
+        </p>
+        <pre><code>npm run build:apps
+<span class="cm"># runtime → portal → designer</span>
+<span class="cm"># portal ~5s, designer ~27s (Rolldown)</span></code></pre>
+      </div>
+      <div class="card">
+        <p class="feat-title" style="margin-bottom:10px">
+          <span data-lang-en>Test suite</span><span data-lang-zh class="i18n-inline">测试套件</span>
+        </p>
+        <pre><code>npm test
+<span class="cm"># cmx-data-comp  ~616 cases</span>
+<span class="cm"># cmx-html-designer ~108 cases</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2><span data-lang-en>Meet the service fleet</span><span data-lang-zh class="i18n-inline">认识后端服务矩阵</span></h2>
+      <p>
+        <span data-lang-en>Six independent Rust microservices power the back-end — portal, flow, rules, report, model, and master data. See each one in depth, or browse the components.</span>
+        <span data-lang-zh class="i18n-inline">六个独立的 Rust 微服务支撑后端——门户、流程、规则、报表、模型与主数据。逐个深入了解，或浏览组件库。</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./services.html" data-i18n="nav.services">Services</a>
+        <a class="btn btn-ghost"   href="./components.html" data-i18n="nav.components">Components</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span data-i18n="foot.rights">© 2026 CMX Platform · Apache-2.0</span>
+    <span data-i18n="foot.built">Metadata-driven · Framework-free Web Components · Zero runtime deps</span>
+  </div>
+</footer>
+</body>
+</html>

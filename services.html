@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend Services · Warp Drive Home</title>
+  <meta name="description" content="The CMX Rust microservice fleet — portal, flow engine, rules engine, report platform, model center, and master data — plus the cmx-container shared library and WASM plugin platform." />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <link rel="icon" type="image/png" href="./assets/icons/cmx-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/cmx-logo.png" />
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/site.js"></script>
+</head>
+<body>
+<div class="bg-fx">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ── Nav ── -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="./index.html">
+      <img class="brand-logo" src="./assets/icons/cmx-logo.png" alt="CMX" />
+      <span>Warp<span class="grad-text">Drive</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link"        href="./index.html"       data-i18n="nav.home">Home</a>
+      <a class="nav-link"        href="./platform.html"    data-i18n="nav.platform">Platform</a>
+      <a class="nav-link active" href="./services.html"    data-i18n="nav.services">Services</a>
+      <a class="nav-link"        href="./components.html"  data-i18n="nav.components">Components</a>
+      <a class="nav-link"        href="./spreadsheet.html" data-i18n="nav.spreadsheet">Spreadsheet</a>
+      <a class="nav-link"        href="./cmx-mega-sheet/index.html" data-i18n="nav.megasheet">Megasheet Docs</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn lang-btn" onclick="wdToggleLang()"><span data-lang-label>中</span></button>
+      <button class="icon-btn" onclick="wdToggleTheme()"><span data-theme-icon>🌙</span></button>
+      <button class="icon-btn nav-toggle" onclick="wdToggleMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Page hero ── -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="./index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.services">Services</span></div>
+    <span class="eyebrow" data-i18n="svc.ey">SERVICE CONSTELLATION</span>
+    <h1 class="page-title">
+      <span data-lang-en>One core, <span class="grad-text">many shells</span></span>
+      <span data-lang-zh class="i18n-inline">一芯，<span class="grad-text">多壳</span></span>
+    </h1>
+    <p class="page-lead">
+      <span data-lang-en>Behind the front-end sits a fleet of independent <strong>Rust</strong> microservices — each its own Cargo workspace, its own process, its own port, upgraded on its own cadence. They all reuse one shared library (<code>cmx-container</code>), assemble through one chassis, and speak one metadata contract. This is the platform's back-end, service by service.</span>
+      <span data-lang-zh class="i18n-inline">前端之后，是一支独立的 <strong>Rust</strong> 微服务矩阵——每个都是独立 Cargo workspace、独立进程、独立端口、独立升级节奏。它们共享同一套公用库（<code>cmx-container</code>）、经同一套装配核组装、遵循同一份元数据契约。这就是平台后端，逐个服务展开。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ── Fleet stats ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="stats reveal" style="margin-top:0">
+      <div class="stat">
+        <div class="num"><span data-count="6">6</span></div>
+        <div class="lbl"><span data-lang-en>Independent servers</span><span data-lang-zh class="i18n-inline">独立服务进程</span></div>
+      </div>
+      <div class="stat">
+        <div class="num"><span data-count="96">96</span></div>
+        <div class="lbl"><span data-lang-en>Rust crates</span><span data-lang-zh class="i18n-inline">Rust crate</span></div>
+      </div>
+      <div class="stat">
+        <div class="num"><span data-count="5">5</span></div>
+        <div class="lbl"><span data-lang-en>metaKinds · DCT·DOC·FLX·RPT·RULE</span><span data-lang-zh class="i18n-inline">元类 · DCT·DOC·FLX·RPT·RULE</span></div>
+      </div>
+      <div class="stat">
+        <div class="num"><span data-count="1">1</span></div>
+        <div class="lbl"><span data-lang-en>Shared core · cmx-container</span><span data-lang-zh class="i18n-inline">共享内核 · cmx-container</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── The fleet: port map ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>THE FLEET</span><span data-lang-zh class="i18n-inline">服务矩阵</span></span>
+      <h2 class="section-title"><span data-lang-en>Six servers, one origin</span><span data-lang-zh class="i18n-inline">六服务，一来源</span></h2>
+      <p class="section-desc">
+        <span data-lang-en>Each capability center runs as its own process on its own port. The portal at :8080 is the front door; it federates the rest.</span>
+        <span data-lang-zh class="i18n-inline">每个能力中心以独立进程、独立端口运行。:8080 的门户是前门，聚合其余服务。</span>
+      </p>
+    </div>
+    <div class="card reveal">
+      <div class="arch-node">
+        <span>🏛️ <strong>cmx-portalservice</strong> <span style="font-size:12px;color:var(--ink-3)">· cmx-portal-server · <span data-lang-en>portal &amp; designer</span><span data-lang-zh class="i18n-inline">门户与设计器</span></span></span>
+        <span class="rt">:8080</span>
+      </div>
+      <div class="arch-node">
+        <span>🔀 <strong>cmx-flowengine</strong> <span style="font-size:12px;color:var(--ink-3)">· cmx-flow-server · <span data-lang-en>BPMN workflow</span><span data-lang-zh class="i18n-inline">BPMN 流程</span></span></span>
+        <span class="rt">:8091</span>
+      </div>
+      <div class="arch-node">
+        <span>📊 <strong>cmx-report</strong> <span style="font-size:12px;color:var(--ink-3)">· cmx-rpt-server · <span data-lang-en>report platform</span><span data-lang-zh class="i18n-inline">报表平台</span></span></span>
+        <span class="rt">:8092</span>
+      </div>
+      <div class="arch-node">
+        <span>🗂️ <strong>cmx-model</strong> <span style="font-size:12px;color:var(--ink-3)">· model-server · <span data-lang-en>model center &amp; DB init</span><span data-lang-zh class="i18n-inline">模型中心与建库</span></span></span>
+        <span class="rt">:8093</span>
+      </div>
+      <div class="arch-node">
+        <span>⚖️ <strong>cmx-rulesengine</strong> <span style="font-size:12px;color:var(--ink-3)">· rule-server · <span data-lang-en>decision engine</span><span data-lang-zh class="i18n-inline">决策引擎</span></span></span>
+        <span class="rt">:8094</span>
+      </div>
+      <div class="arch-node">
+        <span>🧬 <strong>cmx-mdm</strong> <span style="font-size:12px;color:var(--ink-3)">· mdm-server · <span data-lang-en>master data</span><span data-lang-zh class="i18n-inline">主数据管理</span></span></span>
+        <span class="rt">:8095</span>
+      </div>
+      <div class="arch-node">
+        <span>📦 <strong>cmx-container</strong> <span style="font-size:12px;color:var(--ink-3)">· <span data-lang-en>shared library · no server bin</span><span data-lang-zh class="i18n-inline">公用库 · 无 server bin</span></span></span>
+        <span class="rt"><span data-lang-en>lib</span><span data-lang-zh class="i18n-inline">库</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Service cards ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>CAPABILITY CENTERS</span><span data-lang-zh class="i18n-inline">能力中心</span></span>
+      <h2 class="section-title"><span data-lang-en>Every service, in depth</span><span data-lang-zh class="i18n-inline">逐个服务展开</span></h2>
+    </div>
+
+    <div class="grid pillar-grid">
+
+      <!-- Portal service -->
+      <div class="card pillar-card reveal">
+        <div class="pillar-top">
+          <div class="pillar-ico">🏛️</div>
+          <div>
+            <div class="pillar-eyebrow"><span data-lang-en>RUST · :8080</span><span data-lang-zh class="i18n-inline">RUST · :8080</span></div>
+            <div class="pillar-name">cmx-portalservice</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>The portal microservice — <code>cmx-portal-server</code>, the front door at <code>:8080</code>. A thin <code>bin</code> plus a business layer that keep-wire the <code>cmx-container</code> shared crates across workspaces. It serves the front-end monorepo (portal + designer) as one same-origin <code>dist/</code> and federates the rest of the fleet.</span>
+          <span data-lang-zh class="i18n-inline">门户微服务——<code>cmx-portal-server</code>，位于 <code>:8080</code> 的前门。薄 <code>bin</code> + 业务层，keep-wired 跨 workspace 复用 <code>cmx-container</code> 公用 crate。以单一来源 <code>dist/</code> 托管前端 monorepo（门户 + 设计器），并聚合其余服务。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag tag-ok"><span class="pill-dot"></span> :8080</span>
+            <span class="tag">2 crates</span>
+            <span class="tag">cmx-portal-server</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flow engine -->
+      <div class="card pillar-card reveal">
+        <div class="pillar-top">
+          <div class="pillar-ico">🔀</div>
+          <div>
+            <div class="pillar-eyebrow"><span data-lang-en>RUST · :8091</span><span data-lang-zh class="i18n-inline">RUST · :8091</span></div>
+            <div class="pillar-name">cmx-flowengine</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>The workflow engine — a BPMN&nbsp;2.0 token-execution kernel where the waiting state <em>is</em> the commit point. Multi-instance (parallel &amp; sequential), boundary timers, call-activity subprocesses, event gateways, an async-job executor with a dead-letter queue, external workers, error boundaries, and live instance migration. Multi-tenant (db-per-tenant), a headless v1 contract (SSE, webhooks, OpenAPI/Swagger), and embeddable Web Components — one core, three shells.</span>
+          <span data-lang-zh class="i18n-inline">流程引擎——BPMN&nbsp;2.0 令牌执行内核，「等待态即提交点」。会签/或签多实例、边界定时器、call-activity 子流程、事件网关、带死信队列的异步 Job 执行器、外部 Worker、错误边界、运行实例热迁移。多租户（db-per-tenant）、headless v1 契约（SSE / webhook / OpenAPI-Swagger）、可嵌 Web Components——一芯三壳。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag tag-ok"><span class="pill-dot"></span> :8091</span>
+            <span class="tag">12 crates</span>
+            <span class="tag">BPMN 2.0</span>
+            <span class="tag">multi-tenant</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules engine -->
+      <div class="card pillar-card reveal">
+        <div class="pillar-top">
+          <div class="pillar-ico">⚖️</div>
+          <div>
+            <div class="pillar-eyebrow"><span data-lang-en>RUST · :8094</span><span data-lang-zh class="i18n-inline">RUST · :8094</span></div>
+            <div class="pillar-name">cmx-rulesengine</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>The decision engine, benchmarked against GoRules&nbsp;ZEN, Camunda&nbsp;DMN, Drools and IBM&nbsp;ODM. Stateless, synchronous, microsecond evaluation: DMN's 11 hit policies, a self-built FEEL expression engine, JDM decision graphs, optional Rhai scripting — plus two moves that go <em>beyond</em> ZEN: failure-attribution trace (which rule, which input, what went wrong) and decision-table gap/overlap completeness analysis. flow's <code>businessRuleTask</code> calls it directly.</span>
+          <span data-lang-zh class="i18n-inline">决策引擎，对标 GoRules&nbsp;ZEN / Camunda&nbsp;DMN / Drools / IBM&nbsp;ODM。无状态、同步、微秒级求值：DMN 11 命中策略、自研 FEEL 表达式引擎、JDM 决策图、可选 Rhai 脚本——并有两处<em>超越</em> ZEN：失败归因 trace（哪条规则、哪个输入、错在哪）与决策表 gap/overlap 完整性分析。flow 的 <code>businessRuleTask</code> 可直接调它。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag tag-ok"><span class="pill-dot"></span> :8094</span>
+            <span class="tag">6 crates</span>
+            <span class="tag">DMN · FEEL</span>
+            <span class="tag">11 hit policies</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Report -->
+      <div class="card pillar-card reveal">
+        <div class="pillar-top">
+          <div class="pillar-ico">📊</div>
+          <div>
+            <div class="pillar-eyebrow"><span data-lang-en>RUST · :8092</span><span data-lang-zh class="i18n-inline">RUST · :8092</span></div>
+            <div class="pillar-name">cmx-report</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>The report platform — a visual designer and applier, custom fetch functions (QM/QC), floating rows &amp; columns that expand a template against its data source, and object-level collaborative editing. One core, many shells: it runs embedded in the portal via a keep-wired <code>cmx-rpt-api</code> shell, or standalone as <code>cmx-rpt-server</code> at <code>:8092</code>. The group-consolidation platform is built on top of it.</span>
+          <span data-lang-zh class="i18n-inline">报表平台——可视化设计器 + 应用器、自定义取数函数（QM/QC）、按数据源展开模板的浮动行列、对象级协同编辑。一芯多壳：既可经 keep-wired <code>cmx-rpt-api</code> 薄壳内嵌门户，也可作为 <code>cmx-rpt-server</code> 独立进程跑在 <code>:8092</code>。集团合并平台即建于其上。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag tag-ok"><span class="pill-dot"></span> :8092</span>
+            <span class="tag">7 crates</span>
+            <span class="tag">designer + applier</span>
+            <span class="tag">consolidation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model -->
+      <div class="card pillar-card reveal">
+        <div class="pillar-top">
+          <div class="pillar-ico">🗂️</div>
+          <div>
+            <div class="pillar-eyebrow"><span data-lang-en>RUST · :8093</span><span data-lang-zh class="i18n-inline">RUST · :8093</span></div>
+            <div class="pillar-name">cmx-model</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>The model center — where a definition becomes a database. It owns DCT (dictionaries), DOC (documents), FLC and CODE plus database initialization: table definition → DDL generation → schema init → a module-deployment ledger. A dual DB stack, handlers made generic over app state, served standalone as <code>model-server</code> at <code>:8093</code>.</span>
+          <span data-lang-zh class="i18n-inline">模型中心——定义在此变成数据库。承载 DCT（字典）、DOC（单据）、FLC、CODE 及数据库初始化：表定义 → DDL 生成 → 建库 → 模块部署台账。双 DB 栈，handler 泛型化脱离 app state，作为 <code>model-server</code> 独立跑在 <code>:8093</code>。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag tag-ok"><span class="pill-dot"></span> :8093</span>
+            <span class="tag">11 crates</span>
+            <span class="tag">DDL gen</span>
+            <span class="tag">DCT · DOC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MDM -->
+      <div class="card pillar-card reveal">
+        <div class="pillar-top">
+          <div class="pillar-ico">🧬</div>
+          <div>
+            <div class="pillar-eyebrow"><span data-lang-en>RUST · :8095</span><span data-lang-zh class="i18n-inline">RUST · :8095</span></div>
+            <div class="pillar-name">cmx-mdm</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>Master data management — the single source of truth for the entities every other service references. Extracted into its own workspace alongside <code>cmx-model</code>, following the same one-core-many-shells pattern, served as <code>mdm-server</code> at <code>:8095</code>.</span>
+          <span data-lang-zh class="i18n-inline">主数据管理——被其余服务引用的实体的唯一真相源。与 <code>cmx-model</code> 一同抽为独立 workspace，遵循同一套一芯多壳范式，作为 <code>mdm-server</code> 跑在 <code>:8095</code>。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag tag-ok"><span class="pill-dot"></span> :8095</span>
+            <span class="tag">4 crates</span>
+            <span class="tag">master data</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Shared foundation ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>SHARED FOUNDATION</span><span data-lang-zh class="i18n-inline">共享地基</span></span>
+      <h2 class="section-title"><span data-lang-en>The library under everything</span><span data-lang-zh class="i18n-inline">众服务之下的公用库</span></h2>
+    </div>
+    <div class="grid pillar-grid">
+
+      <!-- cmx-container (wide) -->
+      <div class="card pillar-card reveal" style="grid-column: span 2;">
+        <div class="pillar-top">
+          <div class="pillar-ico">📦</div>
+          <div>
+            <div class="pillar-eyebrow"><span data-lang-en>RUST · SHARED LIBRARY · 54 CRATES</span><span data-lang-zh class="i18n-inline">RUST · 公用库 · 54 CRATE</span></div>
+            <div class="pillar-name">cmx-container</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>Not a server — the shared backbone every microservice links against. A 54-crate Cargo workspace with no executable bin of its own, carrying: a WebAssembly plugin platform (Extism runtime, plugin market &amp; cluster sync), declarative visual service orchestration, the DCT/DOC/MDM metadata data services (api + model + store-pg triples), the model center, unified auth (JWT dual-token + Refresh Rotation + OAuth2/PKCE), RBAC/IAM with SoD, a business code/numbering engine, a scheduled-job center, and the infrastructure layer — sqlx and tokio-postgres dual DB links, Redis cache &amp; distributed locks, S3/local object storage, volo gRPC, and Nacos registry/config. The server bins moved downstream; this stayed as the foundation they all share.</span>
+          <span data-lang-zh class="i18n-inline">它不是服务，而是每个微服务链接的共享骨干。54 crate 的 Cargo workspace，本身无可执行 bin，承载：WebAssembly 插件平台（Extism 运行时、插件市场与集群同步）、声明式可视化服务编排、DCT/DOC/MDM 元数据数据服务（api + model + store-pg 三件套）、模型中心、统一认证（JWT 双令牌 + Refresh Rotation + OAuth2/PKCE）、含 SoD 的 RBAC/IAM、业务编码铸号引擎、定时任务中心，以及基础设施层——sqlx 与 tokio-postgres 双库链路、Redis 缓存与分布式锁、S3/本地对象存储、volo gRPC、Nacos 注册/配置。server bin 已下沉至各下游，这里沉淀为它们共享的地基。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag">54 crates</span>
+            <span class="tag">WASM plugins</span>
+            <span class="tag">JWT · OAuth2/PKCE</span>
+            <span class="tag">IAM · RBAC · SoD</span>
+            <span class="tag">no server bin</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- cmx-decision-graph -->
+      <div class="card pillar-card reveal">
+        <div class="pillar-top">
+          <div class="pillar-ico">🕸️</div>
+          <div>
+            <div class="pillar-eyebrow"><span data-lang-en>TYPESCRIPT · WEB COMPONENT</span><span data-lang-zh class="i18n-inline">TYPESCRIPT · WEB COMPONENT</span></div>
+            <div class="pillar-name">@cmx/decision-graph</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>The rules engine's front-end companion — a zero-dependency <code>&lt;cmx-decision-graph&gt;</code> custom element that edits and previews JDM decision graphs in the browser. Auto-layered layout, drag-to-move nodes, rubber-band edges with cycle rejection. Framework-free, shadow-DOM, self-registering — mirroring <code>@cmx/megasheet</code>.</span>
+          <span data-lang-zh class="i18n-inline">规则引擎的前端搭档——零依赖的 <code>&lt;cmx-decision-graph&gt;</code> 自定义元素，在浏览器里编辑与预览 JDM 决策图。自动分层布局、拖拽移动节点、橡皮筋拉线并主动拦截成环。框架无关、shadow DOM、import 即注册——对标 <code>@cmx/megasheet</code>。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag tag-ok"><span class="pill-dot"></span> 0 deps</span>
+            <span class="tag">Web Component</span>
+            <span class="tag">v1.0.0</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── metaKind taxonomy ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>THE TAXONOMY</span><span data-lang-zh class="i18n-inline">元数据分类学</span></span>
+      <h2 class="section-title"><span data-lang-en>Five kinds of metadata</span><span data-lang-zh class="i18n-inline">五元元数据</span></h2>
+      <p class="section-desc">
+        <span data-lang-en>Everything the platform models falls into one of five <code>metaKind</code>s. Define one, and the matching service loads, saves, and serves it — with zero bespoke code.</span>
+        <span data-lang-zh class="i18n-inline">平台建模的一切都归入五种 <code>metaKind</code> 之一。定义其一，对应服务即可装载、回存、供数——零专属代码。</span>
+      </p>
+    </div>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+      <div class="card reveal" style="text-align:center">
+        <div class="num" style="font-size:30px;font-weight:800;font-family:var(--mono);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">DCT</div>
+        <p class="feat-title" style="margin:8px 0 4px"><span data-lang-en>Dictionary</span><span data-lang-zh class="i18n-inline">数据字典</span></p>
+        <p class="feat-desc"><span data-lang-en>Managed reference data &amp; classifications.</span><span data-lang-zh class="i18n-inline">受管参照数据与分类。</span></p>
+      </div>
+      <div class="card reveal" style="text-align:center">
+        <div class="num" style="font-size:30px;font-weight:800;font-family:var(--mono);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">DOC</div>
+        <p class="feat-title" style="margin:8px 0 4px"><span data-lang-en>Document</span><span data-lang-zh class="i18n-inline">业务单据</span></p>
+        <p class="feat-desc"><span data-lang-en>Master-slave business documents, L1…Ln.</span><span data-lang-zh class="i18n-inline">主从业务单据，L1…Ln。</span></p>
+      </div>
+      <div class="card reveal" style="text-align:center">
+        <div class="num" style="font-size:30px;font-weight:800;font-family:var(--mono);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">FLX</div>
+        <p class="feat-title" style="margin:8px 0 4px"><span data-lang-en>Flow form</span><span data-lang-zh class="i18n-inline">流程表单</span></p>
+        <p class="feat-desc"><span data-lang-en>Process forms bound to workflow nodes.</span><span data-lang-zh class="i18n-inline">绑定流程节点的表单。</span></p>
+      </div>
+      <div class="card reveal" style="text-align:center">
+        <div class="num" style="font-size:30px;font-weight:800;font-family:var(--mono);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">RPT</div>
+        <p class="feat-title" style="margin:8px 0 4px"><span data-lang-en>Report</span><span data-lang-zh class="i18n-inline">报表</span></p>
+        <p class="feat-desc"><span data-lang-en>Designed reports with live fetch functions.</span><span data-lang-zh class="i18n-inline">带实时取数函数的报表。</span></p>
+      </div>
+      <div class="card reveal" style="text-align:center">
+        <div class="num" style="font-size:30px;font-weight:800;font-family:var(--mono);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">RULE</div>
+        <p class="feat-title" style="margin:8px 0 4px"><span data-lang-en>Decision rule</span><span data-lang-zh class="i18n-inline">决策规则</span></p>
+        <p class="feat-desc"><span data-lang-en>Decision tables &amp; graphs, DMN + FEEL.</span><span data-lang-zh class="i18n-inline">决策表与决策图，DMN + FEEL。</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Shared chassis invariants ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>SHARED CHASSIS</span><span data-lang-zh class="i18n-inline">共享装配核</span></span>
+      <h2 class="section-title"><span data-lang-en>What every service has in common</span><span data-lang-zh class="i18n-inline">每个服务的共性</span></h2>
+      <p class="section-desc">
+        <span data-lang-en>The fleet isn't six unrelated apps — it's one pattern, repeated. These are the invariants that make a new capability center a matter of assembly, not architecture.</span>
+        <span data-lang-zh class="i18n-inline">这支矩阵不是六个互不相干的应用，而是同一套范式的复用。正是下面这些不变式，让新增一个能力中心成为「装配」而非「架构」。</span>
+      </p>
+    </div>
+    <div class="cap-list">
+      <div class="cap-row reveal">
+        <div class="cap-key"><span data-lang-en>One core, many shells</span><span data-lang-zh class="i18n-inline">一芯多壳</span></div>
+        <div class="cap-val">
+          <span data-lang-en>A neutral domain core sits behind interchangeable shells — embedded (keep-wired into the portal) or standalone (its own <code>bin</code> and port) — with byte-identical behavior either way. flow, report and rules all follow it.</span>
+          <span data-lang-zh class="i18n-inline">中立领域内核之外套可替换的壳——内嵌（keep-wired 进门户）或独立（自带 <code>bin</code> 与端口）——两条路径行为一致。flow、report、rules 皆循此。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><span data-lang-en>One assembly chassis</span><span data-lang-zh class="i18n-inline">同一套装配核</span></div>
+        <div class="cap-val">
+          <span data-lang-en>Every server boots through the same chassis <code>run()</code> and the same config regime (<code>CONFIG_FILE</code> → ConfigManager). A service differs only in identity — its banner and its business routes.</span>
+          <span data-lang-zh class="i18n-inline">每个服务经同一套 chassis <code>run()</code> 与同一套配置制度（<code>CONFIG_FILE</code> → ConfigManager）启动。服务之间只差身份——banner 与业务路由。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><span data-lang-en>Cross-workspace reuse</span><span data-lang-zh class="i18n-inline">跨 workspace 复用</span></div>
+        <div class="cap-val">
+          <span data-lang-en>Each service is its own Cargo workspace yet reuses <code>cmx-container</code>'s crates by path — no private registry, no vendoring, no version drift. Infra stays in one place.</span>
+          <span data-lang-zh class="i18n-inline">每个服务是独立 Cargo workspace，却经 path 复用 <code>cmx-container</code> 的 crate——无私仓、无 vendoring、无版本漂移。基础设施只有一处。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><span data-lang-en>Multi-tenant by design</span><span data-lang-zh class="i18n-inline">生而多租户</span></div>
+        <div class="cap-val">
+          <span data-lang-en>db-per-tenant isolation with lazy per-tenant registration and JWT-carried tenant context — the same request path serves one tenant or many with no code fork.</span>
+          <span data-lang-zh class="i18n-inline">db-per-tenant 隔离 + 按租户懒注册 + JWT 携带租户上下文——同一请求路径，单租户或多租户皆可，无需分叉代码。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><span data-lang-en>Headless contract</span><span data-lang-zh class="i18n-inline">headless 契约</span></div>
+        <div class="cap-val">
+          <span data-lang-en>Versioned <code>v1</code> APIs, per-tenant SSE streams, webhooks, API keys, and OpenAPI/Swagger — so a service is drivable and embeddable, not just clickable.</span>
+          <span data-lang-zh class="i18n-inline">带版本的 <code>v1</code> API、按租户隔离的 SSE 流、webhook、API Key，以及 OpenAPI/Swagger——服务因此可被驱动、可被嵌入，而不止于可点击。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2><span data-lang-en>See how it all fits together</span><span data-lang-zh class="i18n-inline">看它如何拼成一体</span></h2>
+      <p>
+        <span data-lang-en>The platform overview shows the metadata-driven philosophy and the front-end ↔ back-end contract that ties this fleet to the browser.</span>
+        <span data-lang-zh class="i18n-inline">平台总览展示元数据驱动理念，以及把这支矩阵连回浏览器的前端 ↔ 后端契约。</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./platform.html" data-i18n="cta.btn">Platform Overview →</a>
+        <a class="btn btn-ghost"   href="./components.html" data-i18n="nav.components">Components</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span data-i18n="foot.rights">© 2026 CMX Platform · Apache-2.0</span>
+    <span data-i18n="foot.built">Metadata-driven · Framework-free Web Components · Zero runtime deps</span>
+  </div>
+</footer>
+</body>
+</html>

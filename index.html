@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warp Drive Home · CMX Platform</title>
+  <meta name="description" content="Warp Drive Home — the metadata-driven CMX platform: a framework-free Web Component front-end, a zero-dependency spreadsheet engine, and a fleet of independent Rust microservices (portal, flow, rules, report, model, master data)." />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <link rel="icon" type="image/png" href="./assets/icons/cmx-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/cmx-logo.png" />
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/site.js"></script>
+</head>
+<body>
+<div class="bg-fx">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ── Nav ── -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="./index.html">
+      <img class="brand-logo" src="./assets/icons/cmx-logo.png" alt="CMX" />
+      <span>Warp<span class="grad-text">Drive</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link active" href="./index.html"       data-i18n="nav.home">Home</a>
+      <a class="nav-link"        href="./platform.html"    data-i18n="nav.platform">Platform</a>
+      <a class="nav-link"        href="./services.html"    data-i18n="nav.services">Services</a>
+      <a class="nav-link"        href="./components.html"  data-i18n="nav.components">Components</a>
+      <a class="nav-link"        href="./spreadsheet.html" data-i18n="nav.spreadsheet">Spreadsheet</a>
+      <a class="nav-link"        href="./cmx-mega-sheet/index.html" data-i18n="nav.megasheet">Megasheet Docs</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn lang-btn" onclick="wdToggleLang()"><span data-lang-label>中</span></button>
+      <button class="icon-btn" onclick="wdToggleTheme()"><span data-theme-icon>🌙</span></button>
+      <button class="icon-btn nav-toggle" onclick="wdToggleMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="container hero-grid">
+    <!-- left: copy -->
+    <div>
+      <span class="eyebrow" data-i18n="hero.eyebrow">CMX PLATFORM · WARP DRIVE HOME</span>
+      <h1>
+        <span data-lang-en>The metadata-driven<br><span class="grad-text">enterprise platform</span></span>
+        <span data-lang-zh class="i18n-inline">元数据驱动的<br><span class="grad-text">企业级前端平台</span></span>
+      </h1>
+      <p class="lead">
+        <span data-lang-en>Swap one definition JSON and a full document stack appears — loading, saving, building tables, with zero bespoke code. A framework-free Web Component front-end and a zero-dependency spreadsheet engine, backed by a fleet of independent Rust microservices.</span>
+        <span data-lang-zh class="i18n-inline">换一份定义 JSON，即得完整的单据装载/回存/建表能力，零专属代码。框架无关的 Web Component 前端 + 零依赖电子表格引擎，由一支独立的 Rust 微服务矩阵在后端支撑。</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./platform.html" data-i18n="hero.cta.start">Explore the Platform</a>
+        <a class="btn btn-ghost"   href="./spreadsheet.html" data-i18n="hero.cta.sheet">Spreadsheet Suite</a>
+      </div>
+      <!-- stats -->
+      <div class="stats">
+        <div class="stat reveal">
+          <div class="num"><span data-count="35">35</span></div>
+          <div class="lbl" data-i18n="stat.wc">Web Components</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num"><span data-count="335">335</span></div>
+          <div class="lbl" data-i18n="stat.fns">Formula Functions</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num"><span data-count="945">945</span></div>
+          <div class="lbl" data-i18n="stat.tests">Unit Tests</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num"><span data-count="0">0</span></div>
+          <div class="lbl" data-i18n="stat.deps">Runtime Dependencies</div>
+        </div>
+      </div>
+    </div>
+    <!-- right: warp visual -->
+    <div class="warp-visual reveal">
+      <div class="warp-ring">
+        <div class="warp-halo"></div>
+        <div class="warp-orbit"></div>
+        <div class="warp-orbit o2"></div>
+        <div class="warp-orbit o3"></div>
+        <img class="warp-logo" src="./assets/icons/cmx-logo.png" alt="CMX Platform logo" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Platform Pillars ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="sec.pillars">PLATFORM PILLARS</span>
+      <h2 class="section-title" data-i18n="sec.pillars.h">Everything in one place</h2>
+      <p class="section-desc" data-i18n="sec.pillars.d">A metadata-driven platform built on framework-free Web Components and a zero-dependency spreadsheet engine.</p>
+    </div>
+
+    <div class="grid pillar-grid">
+
+      <!-- Portal Manager -->
+      <a class="card pillar-card reveal" href="./platform.html#portal">
+        <div class="pillar-top">
+          <div class="pillar-ico">🏛️</div>
+          <div>
+            <div class="pillar-eyebrow" data-i18n="pl.portal.ey">FRONT-END</div>
+            <div class="pillar-name" data-i18n="pl.portal.nm">CMX Portal Manager</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>The runtime portal at <code>/portal/</code> — page routing, navigation, metadata-driven doc/dict/report workspace, built with UI5 Web Components and Vite 8.</span>
+          <span data-lang-zh class="i18n-inline">运行于 <code>/portal/</code> 的门户运行时——页面路由、导航、元数据驱动的单据/字典/报表工作台，使用 UI5 Web Components 与 Vite 8 构建。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag">UI5 WebComponents</span>
+            <span class="tag">Vite 8</span>
+            <span class="tag">Lit</span>
+          </div>
+          <span class="pillar-link">
+            <span data-lang-en>Overview</span><span data-lang-zh class="i18n-inline">总览</span> <span class="arr">→</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- HTML Designer -->
+      <a class="card pillar-card reveal" href="./platform.html#designer">
+        <div class="pillar-top">
+          <div class="pillar-ico">🎨</div>
+          <div>
+            <div class="pillar-eyebrow" data-i18n="pl.designer.ey">FRONT-END</div>
+            <div class="pillar-name" data-i18n="pl.designer.nm">CMX HTML Designer</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>Visual HTML page designer at <code>/html/</code> — drag-drop composition, live preview, form and layout components, CodeMirror integration.</span>
+          <span data-lang-zh class="i18n-inline">运行于 <code>/html/</code> 的可视化 HTML 页面设计器——拖拽组合、实时预览、表单与布局组件，集成 CodeMirror。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag">CodeMirror 6</span>
+            <span class="tag">Vite 8</span>
+            <span class="tag">Zod</span>
+          </div>
+          <span class="pillar-link">
+            <span data-lang-en>Overview</span><span data-lang-zh class="i18n-inline">总览</span> <span class="arr">→</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- cmx-data-comp -->
+      <a class="card pillar-card reveal" href="./components.html">
+        <div class="pillar-top">
+          <div class="pillar-ico">🧩</div>
+          <div>
+            <div class="pillar-eyebrow" data-i18n="pl.data.ey">WEB COMPONENTS</div>
+            <div class="pillar-name" data-i18n="pl.data.nm">cmx-data-comp</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>35 framework-free custom elements: master-slave coordinator, data-set, column model, grids, forms, dict-select, formula editor, KPI cards, dialogs — no React, Vue, or Angular required.</span>
+          <span data-lang-zh class="i18n-inline">35 个框架无关自定义元素：主从协调器、数据集、列模型、表格、表单、字典选择、公式编辑器、KPI 卡片、对话框——不依赖 React / Vue / Angular。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag tag-ok"><span class="pill-dot"></span> 35 elements</span>
+            <span class="tag">Pure Web Components</span>
+          </div>
+          <span class="pillar-link">
+            <span data-lang-en>Browse</span><span data-lang-zh class="i18n-inline">浏览</span> <span class="arr">→</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- cmx-ui5-runtime -->
+      <a class="card pillar-card reveal" href="./platform.html#runtime">
+        <div class="pillar-top">
+          <div class="pillar-ico">⚙️</div>
+          <div>
+            <div class="pillar-eyebrow" data-i18n="pl.runtime.ey">SHARED RUNTIME</div>
+            <div class="pillar-name" data-i18n="pl.runtime.nm">cmx-ui5-runtime</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>Shared UI5 + Tabler runtime bundle at <code>/shared/</code>, consumed by both Portal Manager and HTML Designer. Single build, zero duplication.</span>
+          <span data-lang-zh class="i18n-inline">运行于 <code>/shared/</code> 的共享 UI5 + Tabler 运行时 bundle，被门户管理器与设计器共同消费。一次构建，零重复。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag">UI5 WC v2</span>
+            <span class="tag">Tabler Icons</span>
+            <span class="tag">Vite 8</span>
+          </div>
+          <span class="pillar-link">
+            <span data-lang-en>Overview</span><span data-lang-zh class="i18n-inline">总览</span> <span class="arr">→</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Spreadsheet Suite -->
+      <a class="card pillar-card reveal" href="./spreadsheet.html" style="grid-column: span 2;">
+        <div class="pillar-top">
+          <div class="pillar-ico">📊</div>
+          <div>
+            <div class="pillar-eyebrow" data-i18n="pl.sheet.ey">SPREADSHEET</div>
+            <div class="pillar-name" data-i18n="pl.sheet.nm">Spreadsheet Suite</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>Three engines, one vision. A clean-room TypeScript front-end engine (<code>&lt;cmx-megasheet&gt;</code>, 335 functions, zero deps), its Rust twin for headless server-side use (335 functions, byte-identical), and <em>cmx-sheetwright</em> — a CLI/HTTP protocol shell that turns the Rust engine into headless Excel.</span>
+          <span data-lang-zh class="i18n-inline">三引擎，一体系。clean-room TypeScript 前端引擎（<code>&lt;cmx-megasheet&gt;</code>，335 函数，零依赖）、逐字对等的 Rust 无头引擎（335 函数，byte-identical），以及 <em>cmx-sheetwright</em>——把 Rust 引擎变成无头 Excel 的 CLI/HTTP 协议壳。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag tag-ok"><span class="pill-dot"></span> 0 runtime deps</span>
+            <span class="tag">335 functions</span>
+            <span class="tag">945 tests</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Rust</span>
+          </div>
+          <span class="pillar-link">
+            <span data-lang-en>Explore Spreadsheet Suite</span><span data-lang-zh class="i18n-inline">探索电子表格套件</span> <span class="arr">→</span>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Backend service fleet ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>BACKEND · RUST MICROSERVICES</span><span data-lang-zh class="i18n-inline">后端 · RUST 微服务</span></span>
+      <h2 class="section-title"><span data-lang-en>A fleet behind the front-end</span><span data-lang-zh class="i18n-inline">前端背后的服务矩阵</span></h2>
+      <p class="section-desc">
+        <span data-lang-en>The platform's back-end is a constellation of independent Rust microservices — each its own workspace, process, and port — all reusing one shared library and one metadata contract.</span>
+        <span data-lang-zh class="i18n-inline">平台后端是一支独立的 Rust 微服务星群——各自独立 workspace、进程与端口——共享同一套公用库与同一份元数据契约。</span>
+      </p>
+    </div>
+
+    <a class="card reveal" href="./services.html" style="display:block">
+      <div class="arch-node">
+        <span>🏛️ <strong>cmx-portalservice</strong> <span style="font-size:12px;color:var(--ink-3)"><span data-lang-en>portal &amp; designer</span><span data-lang-zh class="i18n-inline">门户与设计器</span></span></span>
+        <span class="rt">:8080</span>
+      </div>
+      <div class="arch-node">
+        <span>🔀 <strong>cmx-flowengine</strong> <span style="font-size:12px;color:var(--ink-3)"><span data-lang-en>BPMN workflow · multi-tenant</span><span data-lang-zh class="i18n-inline">BPMN 流程 · 多租户</span></span></span>
+        <span class="rt">:8091</span>
+      </div>
+      <div class="arch-node">
+        <span>📊 <strong>cmx-report</strong> <span style="font-size:12px;color:var(--ink-3)"><span data-lang-en>report &amp; consolidation platform</span><span data-lang-zh class="i18n-inline">报表与合并平台</span></span></span>
+        <span class="rt">:8092</span>
+      </div>
+      <div class="arch-node">
+        <span>🗂️ <strong>cmx-model</strong> <span style="font-size:12px;color:var(--ink-3)"><span data-lang-en>model center · DDL · DB init</span><span data-lang-zh class="i18n-inline">模型中心 · DDL · 建库</span></span></span>
+        <span class="rt">:8093</span>
+      </div>
+      <div class="arch-node">
+        <span>⚖️ <strong>cmx-rulesengine</strong> <span style="font-size:12px;color:var(--ink-3)"><span data-lang-en>DMN + FEEL decision engine</span><span data-lang-zh class="i18n-inline">DMN + FEEL 决策引擎</span></span></span>
+        <span class="rt">:8094</span>
+      </div>
+      <div class="arch-node">
+        <span>🧬 <strong>cmx-mdm</strong> <span style="font-size:12px;color:var(--ink-3)"><span data-lang-en>master data management</span><span data-lang-zh class="i18n-inline">主数据管理</span></span></span>
+        <span class="rt">:8095</span>
+      </div>
+      <div class="arch-node">
+        <span>📦 <strong>cmx-container</strong> <span style="font-size:12px;color:var(--ink-3)"><span data-lang-en>shared library · WASM plugins · 54 crates</span><span data-lang-zh class="i18n-inline">公用库 · WASM 插件 · 54 crate</span></span></span>
+        <span class="rt"><span data-lang-en>lib</span><span data-lang-zh class="i18n-inline">库</span></span>
+      </div>
+      <div class="pillar-foot" style="margin-top:16px">
+        <div class="tag-row">
+          <span class="tag tag-ok"><span class="pill-dot"></span> 6 servers</span>
+          <span class="tag">96 crates</span>
+          <span class="tag">one core, many shells</span>
+        </div>
+        <span class="pillar-link">
+          <span data-lang-en>Explore the services</span><span data-lang-zh class="i18n-inline">探索后端服务</span> <span class="arr">→</span>
+        </span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ── CTA band ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2><span data-lang-en>Ready to explore?</span><span data-lang-zh class="i18n-inline">准备好了吗？</span></h2>
+      <p>
+        <span data-lang-en>Walk through the platform overview, browse the full component library, or dive into the spreadsheet engine docs.</span>
+        <span data-lang-zh class="i18n-inline">查看平台总览、浏览完整组件库，或深入电子表格引擎文档。</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./platform.html" data-i18n="cta.btn">Platform Overview →</a>
+        <a class="btn btn-ghost"   href="./cmx-mega-sheet/index.html" data-i18n="nav.megasheet">Megasheet Docs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span data-i18n="foot.rights">© 2026 CMX Platform · Apache-2.0</span>
+    <span data-i18n="foot.built">Metadata-driven · Framework-free Web Components · Zero runtime deps</span>
+  </div>
+</footer>
+</body>
+</html>

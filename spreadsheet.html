@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spreadsheet Suite · Warp Drive Home</title>
+  <meta name="description" content="The CMX spreadsheet trio — cmx-megasheet (zero-dependency TypeScript engine), cmx-rust-sheet (Rust headless twin), and cmx-sheetwright (headless-Excel CLI/HTTP shell)." />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <link rel="icon" type="image/png" href="./assets/icons/cmx-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/cmx-logo.png" />
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/site.js"></script>
+</head>
+<body>
+<div class="bg-fx">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ── Nav ── -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="./index.html">
+      <img class="brand-logo" src="./assets/icons/cmx-logo.png" alt="CMX" />
+      <span>Warp<span class="grad-text">Drive</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link"        href="./index.html"       data-i18n="nav.home">Home</a>
+      <a class="nav-link"        href="./platform.html"    data-i18n="nav.platform">Platform</a>
+      <a class="nav-link"        href="./services.html"    data-i18n="nav.services">Services</a>
+      <a class="nav-link"        href="./components.html"  data-i18n="nav.components">Components</a>
+      <a class="nav-link active" href="./spreadsheet.html" data-i18n="nav.spreadsheet">Spreadsheet</a>
+      <a class="nav-link"        href="./cmx-mega-sheet/index.html" data-i18n="nav.megasheet">Megasheet Docs</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn lang-btn" onclick="wdToggleLang()"><span data-lang-label>中</span></button>
+      <button class="icon-btn" onclick="wdToggleTheme()"><span data-theme-icon>🌙</span></button>
+      <button class="icon-btn nav-toggle" onclick="wdToggleMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Page hero ── -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="./index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.spreadsheet">Spreadsheet</span></div>
+    <span class="eyebrow" data-i18n="spr.ey">SPREADSHEET SUITE</span>
+    <h1 class="page-title">
+      <span data-lang-en>Three engines, <span class="grad-text">one vision</span></span>
+      <span data-lang-zh class="i18n-inline">三引擎，<span class="grad-text">一体系</span></span>
+    </h1>
+    <p class="page-lead">
+      <span data-lang-en>A clean-room TypeScript front-end engine, its Rust twin for headless back-end work, and a headless-Excel protocol shell on top. One function library, verified byte-identical across languages — <em>if a cell can be drawn, it can be clicked back</em>.</span>
+      <span data-lang-zh class="i18n-inline">clean-room TypeScript 前端引擎、同功能 Rust 无头后端引擎，以及建在其上的无头 Excel 协议壳。同一套函数库，跨语言实测 byte-identical——<em>画得出来，就一定点得回去</em>。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ── Three engines ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="grid pillar-grid">
+
+      <!-- cmx-megasheet -->
+      <div class="card pillar-card reveal">
+        <div class="pillar-top">
+          <div class="pillar-ico">📊</div>
+          <div>
+            <div class="pillar-eyebrow"><span data-lang-en>TYPESCRIPT · FRONT-END</span><span data-lang-zh class="i18n-inline">TYPESCRIPT · 前端</span></div>
+            <div class="pillar-name">cmx-megasheet</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>A zero-dependency, clean-room spreadsheet engine shipped as the <code>&lt;cmx-megasheet&gt;</code> custom element. Grid rendering, the formula engine, merges, named ranges, whole-column <code>A:A</code> refs, and <code>{1,2;3,4}</code> array literals — 26 milestones (M0–M26) of shared-geometry "draw = click-back" invariants, all in the browser with nothing to install.</span>
+          <span data-lang-zh class="i18n-inline">零依赖、clean-room 的电子表格引擎，以 <code>&lt;cmx-megasheet&gt;</code> 自定义元素交付。网格渲染、公式引擎、合并、命名区域、整列 <code>A:A</code> 引用与 <code>{1,2;3,4}</code> 数组字面量——26 个里程碑（M0–M26）贯穿「画=点」共享几何不变式，全在浏览器里，无需安装。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag tag-ok"><span class="pill-dot"></span> 0 deps</span>
+            <span class="tag">335 functions</span>
+            <span class="tag">945 tests</span>
+            <span class="tag">v7.5.2</span>
+          </div>
+          <a class="pillar-link" href="./cmx-mega-sheet/index.html">
+            <span data-lang-en>Live docs &amp; demos</span><span data-lang-zh class="i18n-inline">在线文档与演示</span> <span class="arr">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- cmx-rust-sheet -->
+      <div class="card pillar-card reveal">
+        <div class="pillar-top">
+          <div class="pillar-ico">🦀</div>
+          <div>
+            <div class="pillar-eyebrow"><span data-lang-en>RUST · HEADLESS</span><span data-lang-zh class="i18n-inline">RUST · 无头</span></div>
+            <div class="pillar-name">cmx-rust-sheet</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>The Rust twin — every non-rendering layer of megasheet reforged as a pure library (RS-M0→M26 full parity). Same 335 functions, verified byte-identical against the TS engine on cross-engine cases. Unlike the browser build it <strong>embraces mature crates</strong> — <code>serde</code>, <code>zip</code>, <code>flate2</code>, <code>quick-xml</code>, <code>printpdf</code>, <code>rayon</code> — for server-side XLSX / PDF work.</span>
+          <span data-lang-zh class="i18n-inline">Rust 孪生体——把 megasheet 的所有非渲染层用 Rust 重铸为纯库（RS-M0→M26 全对等）。同样 335 函数，跨引擎实测与 TS byte-identical。与浏览器构建不同，它<strong>拥抱成熟 crate</strong>——<code>serde</code>、<code>zip</code>、<code>flate2</code>、<code>quick-xml</code>、<code>printpdf</code>、<code>rayon</code>——服务端 XLSX / PDF 由此而来。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag">335 functions</span>
+            <span class="tag">513 tests</span>
+            <span class="tag tag-ok"><span class="pill-dot"></span> clippy clean</span>
+          </div>
+          <span class="pillar-link" style="color:var(--ink-3)">
+            <span data-lang-en>Pure library</span><span data-lang-zh class="i18n-inline">纯库形态</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- cmx-sheetwright -->
+      <div class="card pillar-card reveal">
+        <div class="pillar-top">
+          <div class="pillar-ico">🎛️</div>
+          <div>
+            <div class="pillar-eyebrow"><span data-lang-en>RUST · HEADLESS EXCEL</span><span data-lang-zh class="i18n-inline">RUST · 无头 EXCEL</span></div>
+            <div class="pillar-name">cmx-sheetwright</div>
+          </div>
+        </div>
+        <p class="pillar-desc">
+          <span data-lang-en>A protocol-and-transport shell around cmx-rust-sheet that turns it into <em>headless Excel</em> — drive a spreadsheet over CLI or HTTP the way a headless browser drives headless Chrome. Neutral-JSON verbs (<code>setValue</code>, <code>setFormula</code>, <code>recalc</code>, <code>export</code>); every engine call is quarantined in <code>spawn_blocking</code> so the <code>!Send</code> core never crosses a thread boundary.</span>
+          <span data-lang-zh class="i18n-inline">套在 cmx-rust-sheet 外的「协议 + 传输」壳，把它变成<em>无头 Excel</em>——像无头浏览器驱动无头 Chrome 那样，用 CLI 或 HTTP 远程驱动电子表格。中性 JSON 动词（<code>setValue</code>、<code>setFormula</code>、<code>recalc</code>、<code>export</code>）；每次引擎调用都关进 <code>spawn_blocking</code>，让 <code>!Send</code> 内核绝不跨线程边界。</span>
+        </p>
+        <div class="pillar-foot">
+          <div class="tag-row">
+            <span class="tag">CLI</span>
+            <span class="tag">HTTP</span>
+            <span class="tag">protocol.rs</span>
+            <span class="tag">spawn_blocking</span>
+          </div>
+          <span class="pillar-link" style="color:var(--ink-3)">
+            <span data-lang-en>Playwright → Sheetwright</span><span data-lang-zh class="i18n-inline">Playwright → Sheetwright</span>
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Shared invariants ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>SHARED INVARIANTS</span><span data-lang-zh class="i18n-inline">共享不变式</span></span>
+      <h2 class="section-title"><span data-lang-en>What holds across all three</span><span data-lang-zh class="i18n-inline">三者共同遵守</span></h2>
+      <p class="section-desc">
+        <span data-lang-en>Hard constraints carried from M0 to M26 — the reason a TS front-end and a Rust back-end can share one function library and produce identical cells.</span>
+        <span data-lang-zh class="i18n-inline">从 M0 贯穿到 M26 的硬约束——正是它们让 TS 前端与 Rust 后端能共享同一套函数库、算出同一格值。</span>
+      </p>
+    </div>
+    <div class="cap-list">
+      <div class="cap-row reveal">
+        <div class="cap-key"><span data-lang-en>Zero runtime deps (browser)</span><span data-lang-zh class="i18n-inline">零运行时依赖（浏览器）</span></div>
+        <div class="cap-val">
+          <span data-lang-en>The <code>src/</code> tree of cmx-megasheet stays browser-pure — no Node types, no third-party runtime. The Rust side is free to pull mature crates because it never ships to a browser.</span>
+          <span data-lang-zh class="i18n-inline">cmx-megasheet 的 <code>src/</code> 保持浏览器纯净——无 Node 类型、无第三方运行时。Rust 侧因永不进浏览器，可自由引入成熟 crate。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><span data-lang-en>Draw = click-back</span><span data-lang-zh class="i18n-inline">画 = 点</span></div>
+        <div class="cap-val">
+          <span data-lang-en>Rendering and hit-testing share the exact same pure geometry. If a cell, merge, or overlay can be drawn at a coordinate, a click at that coordinate resolves back to it — no divergent math.</span>
+          <span data-lang-zh class="i18n-inline">渲染与命中检测共用同一份纯几何。任何格子、合并或浮层能画在某坐标，点击该坐标就一定能解析回它——绝无两套算法。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><span data-lang-en>Undoable = command pattern</span><span data-lang-zh class="i18n-inline">可撤销 = 命令模式</span></div>
+        <div class="cap-val">
+          <span data-lang-en>Every mutating operation is a command, so undo/redo is uniform and total. No edit escapes the history.</span>
+          <span data-lang-zh class="i18n-inline">每个改动操作都是命令，撤销/重做因而统一且完备。没有任何编辑能逃出历史栈。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><span data-lang-en>Cross-engine byte-identical</span><span data-lang-zh class="i18n-inline">跨引擎 byte-identical</span></div>
+        <div class="cap-val">
+          <span data-lang-en>The 335-function library is mirrored function-for-function between TypeScript and Rust, with cross-engine cases asserting identical output down to the byte — engineering (base/bitwise/ERF/Bessel/CONVERT/complex) and date families included.</span>
+          <span data-lang-zh class="i18n-inline">335 函数库在 TypeScript 与 Rust 间逐个对等，跨引擎用例断言输出精确到字节一致——含工程族（进制/位运算/ERF/贝塞尔/CONVERT/复数）与日期族。</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-key"><span data-lang-en>Consumer-zero-change</span><span data-lang-zh class="i18n-inline">消费方零改</span></div>
+        <div class="cap-val">
+          <span data-lang-en>Every milestone lands without breaking existing tests and without forcing consumers to touch their code — the public surface only grows, never churns.</span>
+          <span data-lang-zh class="i18n-inline">每个里程碑落地都不破坏既有测试、不迫使消费方改代码——公开面只增不折腾。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Quick start ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span data-lang-en>QUICK START</span><span data-lang-zh class="i18n-inline">快速上手</span></span>
+      <h2 class="section-title"><span data-lang-en>Front-end element · headless CLI</span><span data-lang-zh class="i18n-inline">前端元素 · 无头 CLI</span></h2>
+    </div>
+    <div class="grid feat-grid reveal">
+      <div class="card">
+        <p class="feat-title" style="margin-bottom:10px">
+          <span data-lang-en>Drop the custom element in a page</span><span data-lang-zh class="i18n-inline">在页面里放入自定义元素</span>
+        </p>
+        <pre><code><span class="cm">&lt;!-- registers &lt;cmx-megasheet&gt; --&gt;</span>
+<span class="kw">import</span> <span class="st">'cmx-megasheet'</span>
+
+<span class="cm">&lt;!-- then, anywhere in your HTML --&gt;</span>
+<span class="ty">&lt;cmx-megasheet&gt;&lt;/cmx-megasheet&gt;</span>
+<span class="cm"># 335 functions · 0 runtime deps</span></code></pre>
+      </div>
+      <div class="card">
+        <p class="feat-title" style="margin-bottom:10px">
+          <span data-lang-en>Drive it headless over CLI / HTTP</span><span data-lang-zh class="i18n-inline">用 CLI / HTTP 无头驱动</span>
+        </p>
+        <pre><code><span class="cm"># start the HTTP server (localhost)</span>
+sheetwright serve
+
+<span class="cm"># or pipe neutral-JSON verbs via CLI</span>
+sheetwright run <span class="st">ops.json</span> --export xlsx
+<span class="cm"># setValue · setFormula · recalc · export</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2><span data-lang-en>Open the live megasheet docs</span><span data-lang-zh class="i18n-inline">打开在线 Megasheet 文档</span></h2>
+      <p>
+        <span data-lang-en>Twenty-five real demo pages, the full function reference, and the M0–M26 milestone story — every cell you can draw, you can click back.</span>
+        <span data-lang-zh class="i18n-inline">25 个真机演示页、完整函数参考，以及 M0–M26 里程碑全程——每一格能画出来，就一定能点回去。</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./cmx-mega-sheet/index.html" data-i18n="nav.megasheet">Megasheet Docs</a>
+        <a class="btn btn-ghost"   href="./components.html" data-i18n="nav.components">Components</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span data-i18n="foot.rights">© 2026 CMX Platform · Apache-2.0</span>
+    <span data-i18n="foot.built">Metadata-driven · Framework-free Web Components · Zero runtime deps</span>
+  </div>
+</footer>
+</body>
+</html>
